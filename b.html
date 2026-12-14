@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>콩심 리뉴얼 시안 B · 맑은 아침</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+:root{--bg:#f7f1e3;--paper:#fffaf0;--ink:#2a2118;--mute:#7c6f5e;--line:rgba(42,33,24,.14);--yellow:#f4c430;--red:#c8442b;--green:#5e8c3a;--wood:#e9c9a0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1360px;margin:0 auto;padding:0 40px}
+.pen{font-family:"Nanum Pen Script",cursive}
+.ai{position:absolute;right:14px;bottom:12px;font-size:10px;letter-spacing:.04em;color:rgba(255,255,255,.8);background:rgba(0,0,0,.4);padding:3px 8px;border-radius:99px;z-index:3}
+
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;height:88px}
+.nav .logo{height:50px}
+.nav ul{display:flex;gap:6px;list-style:none;font-size:16px;font-weight:600}
+.nav ul a{display:block;padding:10px 20px;border-radius:99px}
+.nav ul a:hover,.nav ul a.on{background:var(--yellow)}
+.nav .btns{display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:99px;font-size:15px;font-weight:700;border:1.5px solid var(--ink)}
+.pill.dark{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{position:relative;height:760px;border-radius:36px;overflow:hidden;background:var(--wood)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%;transform-origin:85% 60%;animation:drift 20s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.05)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(244,214,174,.5) 0%,rgba(244,214,174,0) 48%)}
+.steam{position:absolute;right:16%;top:20%;width:26%;height:44%;z-index:2;pointer-events:none}
+.steam i{position:absolute;bottom:0;width:140px;height:240px;border-radius:50%;background:radial-gradient(ellipse at 50% 70%,rgba(255,255,255,.75),rgba(255,255,255,0) 62%);filter:blur(18px);opacity:0;animation:rise 6.5s ease-in infinite}
+.steam i:nth-child(2){left:30%;animation-delay:2.2s}.steam i:nth-child(3){left:55%;animation-delay:4.2s}
+@keyframes rise{0%{transform:translate(0,50px) scale(.8);opacity:0}30%{opacity:.85}100%{transform:translate(-30px,-200px) scale(1.8);opacity:0}}
+.hero .copy{position:absolute;z-index:3;left:72px;top:112px;width:620px}
+.kicker{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border-radius:99px;padding:8px 18px 8px 10px;font-size:14px;font-weight:700}
+.kicker i{width:22px;height:22px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 4px rgba(244,196,48,.35)}
+.hero h1{font-size:112px;line-height:1.06;letter-spacing:-.055em;font-weight:800;margin:26px 0 22px}
+.hero h1 u{text-decoration:none;background:linear-gradient(transparent 62%,var(--yellow) 62%);padding:0 6px;margin:0 -6px}
+.hero p{font-size:19px;line-height:1.7;color:#4a3d2d;max-width:440px;font-weight:500}
+.hero .cta{display:flex;gap:10px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:60px;padding:0 32px;border-radius:99px;font-size:17px;font-weight:700}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.paper{background:var(--paper)}
+.note-pen{position:absolute;z-index:3;left:33.5%;top:552px;font-size:46px;line-height:1;color:var(--red);transform:rotate(-6deg)}
+.note-pen svg{position:absolute;left:190px;top:-30px;width:120px;height:70px}
+.badge{position:absolute;z-index:4;right:54px;bottom:54px;width:170px;height:170px;animation:spin 22s linear infinite}
+.badge-in{position:absolute;z-index:5;right:54px;bottom:54px;width:170px;height:170px;display:grid;place-items:center;text-align:center;font-weight:800;font-size:40px;letter-spacing:-.04em;line-height:1}
+.badge-in small{display:block;font-size:14px;font-weight:700;letter-spacing:0;margin-top:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* quick */
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.quick a{display:flex;justify-content:space-between;align-items:center;background:var(--paper);border-radius:28px;padding:28px 32px;transition:transform .3s,background .3s}
+.quick a:hover{transform:translateY(-4px);background:var(--yellow)}
+.quick b{font-size:24px;letter-spacing:-.03em}
+.quick span{display:block;color:var(--mute);font-size:15px;font-weight:500}
+.quick i{width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:20px}
+
+/* basics */
+.basics{padding:130px 0 120px;text-align:center}
+.arc{font-size:38px;color:var(--red);transform:rotate(-3deg);display:inline-block}
+.h2{font-size:68px;line-height:1.14;letter-spacing:-.05em;font-weight:800}
+.basics .lead{margin:18px auto 0;max-width:480px;color:var(--mute);font-size:18px;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:70px;text-align:left}
+.card{background:var(--paper);border-radius:28px;padding:16px 16px 30px;box-shadow:0 20px 40px -24px rgba(42,33,24,.35);transition:transform .5s}
+.card:nth-child(1){transform:rotate(-2.5deg)}.card:nth-child(2){transform:rotate(1.2deg) translateY(26px)}.card:nth-child(3){transform:rotate(-1deg)}
+.card:hover{transform:rotate(0) translateY(-6px)}
+.card .ph{position:relative;aspect-ratio:1/1.05;border-radius:18px;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .lab{position:absolute;left:14px;top:14px;z-index:2;background:var(--yellow);border-radius:99px;padding:5px 14px;font-size:13px;font-weight:800}
+.card h3{font-size:32px;letter-spacing:-.04em;margin:22px 12px 6px;display:flex;align-items:baseline;gap:10px}
+.card h3 em{font-family:"Nanum Pen Script",cursive;font-style:normal;font-size:28px;color:var(--red);font-weight:400}
+.card p{margin:0 12px;color:var(--mute);font-size:16px;font-weight:500}
+
+/* menu */
+.menu{padding:60px 0 120px}
+.menu .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px}
+.tabs{display:flex;gap:8px}
+.tabs span{padding:10px 22px;border-radius:99px;border:1.5px solid var(--ink);font-weight:700;font-size:15px}
+.tabs span.on{background:var(--ink);color:var(--bg)}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.m{background:var(--paper);border-radius:28px;padding:14px 14px 24px;transition:transform .3s}
+.m:hover{transform:translateY(-6px)}
+.m .ph{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1}
+.m .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.m:hover .ph img{transform:scale(1.07)}
+.m .tag{position:absolute;left:12px;top:12px;background:var(--paper);border-radius:99px;font-size:12px;font-weight:800;padding:5px 12px}
+.m .tag.r{background:var(--red);color:#fff}.m .tag.y{background:var(--yellow)}
+.m h3{font-size:22px;letter-spacing:-.03em;margin:18px 8px 4px}
+.m p{margin:0 8px;color:var(--mute);font-size:15px;font-weight:500}
+.small{margin-top:22px;font-size:13px;color:var(--mute)}
+
+/* day */
+.day{padding:0 0 120px}
+.day .head{text-align:center;margin-bottom:50px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.slot{position:relative;border-radius:28px;padding:30px 28px 0;height:470px;overflow:hidden}
+.slot time{font-size:14px;font-weight:800;letter-spacing:.08em}
+.slot h3{font-size:34px;letter-spacing:-.04em;line-height:1.2;margin-top:6px}
+.slot p{font-size:15px;font-weight:600;opacity:.75;margin-top:6px}
+.slot img{position:absolute;left:50%;bottom:-120px;width:330px;max-width:none;transform:translateX(-50%);transition:transform 1.2s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 18px 24px rgba(0,0,0,.25))}
+.slot:hover img{transform:translateX(-50%) translateY(-50px) rotate(40deg)}
+.slot.s1{background:#fbe59a}.slot.s2{background:#fffaf0}.slot.s3{background:#f1a86b}.slot.s4{background:#2a2118;color:#f7f1e3}
+.slot.s3 img,.slot.s4 img{border-radius:50%;width:300px;height:300px;object-fit:cover;bottom:-100px}
+
+/* band */
+.bandwrap{padding:0 0 120px}
+.band{position:relative;height:560px;border-radius:36px;overflow:hidden}
+.band img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,14,8,.0) 40%,rgba(20,14,8,.72) 100%)}
+.band .txt{position:absolute;z-index:2;right:64px;bottom:60px;color:#fff;text-align:right}
+.band .txt .pen{font-size:40px;color:var(--yellow);transform:rotate(-3deg);display:inline-block}
+.band h2{font-size:64px;letter-spacing:-.05em;line-height:1.15;font-weight:800}
+
+/* store */
+.store{padding:0 0 120px}
+.store .box{background:var(--paper);border-radius:36px;padding:64px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.search{margin-top:30px;display:flex;height:66px;background:var(--bg);border-radius:99px;overflow:hidden}
+.search span{flex:1;display:flex;align-items:center;padding:0 28px;color:var(--mute);font-size:17px;font-weight:500}
+.search b{display:grid;place-items:center;margin:6px;padding:0 30px;border-radius:99px;background:var(--ink);color:var(--bg)}
+.filters{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.filters span{padding:8px 16px;border-radius:99px;background:var(--bg);font-size:14px;font-weight:700}
+.regions{display:flex;flex-wrap:wrap;gap:10px}
+.regions span{display:inline-flex;align-items:baseline;gap:8px;padding:14px 22px;border-radius:99px;border:1.5px solid var(--ink);font-weight:700;font-size:17px}
+.regions b{font-size:22px}
+.regions span.on{background:var(--yellow);border-color:var(--yellow)}
+
+/* fran */
+.fran{padding:0 0 110px}
+.fran .box{background:var(--yellow);border-radius:36px;padding:54px 64px;display:grid;grid-template-columns:380px 1fr;gap:50px;align-items:center}
+.fran h2{font-size:44px;letter-spacing:-.05em;line-height:1.2;font-weight:800}
+.fran p{margin-top:10px;font-weight:500;color:#5a4a1c}
+.fran .btn{margin-top:24px;height:54px;font-size:16px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.nums div{background:rgba(255,250,240,.75);border-radius:24px;padding:22px 24px}
+.nums b{font-size:64px;letter-spacing:-.05em;line-height:1.1;font-weight:800}
+.nums b small{font-size:26px}
+.nums span{display:block;font-size:14px;font-weight:600;color:#5a4a1c}
+.src{margin-top:14px;font-size:12px;color:#6e5b24}
+
+footer{border-top:1.5px solid var(--ink);padding:44px 0 50px;font-size:14px;color:var(--mute)}
+footer .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+footer .logo{height:58px}
+footer ul{display:flex;gap:28px;list-style:none;color:var(--ink);font-weight:600}
+footer .mock{margin-top:12px;font-size:12px}
+
+@media (max-width:760px){
+ .wrap{padding:0 14px}
+ .nav{height:64px}.nav ul{display:none}.nav .logo{height:36px}.pill{height:38px;padding:0 14px;font-size:13px}.nav .btns .pill:first-child{display:none}
+ .hero{height:680px;border-radius:26px}.hero>img{object-position:92% 100%;height:58%;top:auto;bottom:0;animation:none}
+ .hero::before{background:linear-gradient(180deg,rgba(233,201,160,1) 40%,rgba(233,201,160,0) 58%)}
+ .hero .copy{left:22px;top:28px;width:calc(100% - 44px)}.hero h1{font-size:60px;margin:14px 0 12px}.hero p{font-size:15px}.hero .cta{margin-top:18px}.btn{height:50px;padding:0 22px;font-size:15px}
+ .note-pen{display:none}.steam{right:16%;top:44%;width:50%;height:26%}.badge,.badge-in{width:104px;height:104px;right:16px;bottom:16px}.badge-in{font-size:26px}.badge-in small{font-size:10px}
+ .quick{grid-template-columns:1fr;gap:10px}.quick a{padding:18px 22px;border-radius:22px}.quick b{font-size:20px}
+ .basics{padding:70px 0}.h2{font-size:38px}.cards{grid-template-columns:1fr;gap:22px;margin-top:36px}.card:nth-child(n){transform:none}
+ .menu{padding:20px 0 70px}.menu .head{display:block}.tabs{margin-top:16px}.mgrid{grid-template-columns:1fr 1fr;gap:10px}.m{border-radius:20px;padding:8px 8px 16px}.m h3{font-size:17px}.m p{font-size:13px}
+ .day,.bandwrap,.store{padding-bottom:70px}.slots{grid-template-columns:1fr 1fr;gap:10px}.slot{height:300px;padding:20px 18px 0}.slot h3{font-size:22px}.slot img{width:200px;bottom:-70px}.slot.s3 img,.slot.s4 img{width:190px;height:190px;bottom:-60px}
+ .band{height:420px;border-radius:26px}.band h2{font-size:34px}.band .txt{right:24px;bottom:28px}
+ .store .box,.fran .box{grid-template-columns:1fr;padding:30px 22px;border-radius:26px;gap:28px}.fran h2{font-size:32px}.nums{grid-template-columns:1fr}
+ footer .top{display:block}footer ul{flex-wrap:wrap;gap:12px 18px;margin-top:16px}
+}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;left:12px;bottom:12px;z-index:999;background:rgba(0,0,0,.72);color:#fff;font:700 12px/1 Pretendard,sans-serif;padding:10px 14px;border-radius:99px;text-decoration:none">← 시안 3종 비교</a>
+<div class="wrap">
+
+<header class="nav">
+  <a href="#"><img class="logo" src="img/real_logo_full.png" alt="콩나물국밥 전문점 콩심"></a>
+  <ul>
+    <li><a class="on" href="#basics">콩심 이야기</a></li>
+    <li><a href="#menu">메뉴</a></li>
+    <li><a href="#store">매장 찾기</a></li>
+    <li><a href="#">소식</a></li>
+  </ul>
+  <div class="btns">
+    <a class="pill" href="#fran">창업 안내</a>
+    <a class="pill dark" href="#store">가까운 매장</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="img/gen_table_wide.jpg" alt="콩나물국밥 아침 상차림">
+  <div class="steam"><i></i><i></i><i></i></div>
+  <div class="copy">
+    <span class="kicker"><i></i>아침 일찍 여는 동네 국밥집</span>
+    <h1>맑게 끓인<br>오늘의 <u>첫 끼</u></h1>
+    <p>뚝배기에 밥을 담고 콩나물을 올린 다음, 6시간 우린 육수를 붓습니다. 날계란은 따로 드려요.</p>
+    <div class="cta">
+      <a class="btn dark" href="#menu">메뉴 보기</a>
+      <a class="btn paper" href="#store">가까운 매장 찾기</a>
+    </div>
+  </div>
+  <div class="note-pen pen">5분이면 나와요
+    <svg viewBox="0 0 120 70" fill="none" stroke="#c8442b" stroke-width="3" stroke-linecap="round"><path d="M6 44 C36 12, 78 10, 110 30"/><path d="M96 16 L111 31 L92 40"/></svg>
+  </div>
+  <svg class="badge" viewBox="0 0 170 170"><circle cx="85" cy="85" r="85" fill="#f4c430"/><defs><path id="c" d="M85,85 m-64,0 a64,64 0 1,1 128,0 a64,64 0 1,1 -128,0"/></defs><text font-size="14.5" font-weight="800" letter-spacing="2.2" fill="#2a2118" font-family="Pretendard Variable, sans-serif"><textPath href="#c">뚝배기째 끓여서 · 주문하고 5분 · 뚝배기째 끓여서 · 주문하고 5분 ·</textPath></text></svg>
+  <div class="badge-in"><div>5분<small>한 그릇</small></div></div>
+  <span class="ai" style="right:auto;left:16px">시안용 AI 이미지 · 촬영 컷으로 교체</span>
+</section>
+
+<div class="quick">
+  <a href="#menu"><div><b>메뉴</b><span>국밥 6종, 식사와 한 상</span></div><i>→</i></a>
+  <a href="#store"><div><b>매장 찾기</b><span>24시간 여는 곳도 여기서</span></div><i>→</i></a>
+  <a href="#basics"><div><b>콩심 이야기</b><span>2012년부터 끓여 온 국밥</span></div><i>→</i></a>
+</div>
+
+<section class="basics" id="basics">
+  <span class="arc pen">별것 없어 보여도</span>
+  <h2 class="h2">세 가지가 맛을 정합니다</h2>
+  <p class="lead">육수, 콩나물, 깍두기. 콩심이 매일 손보는 것들입니다.</p>
+  <div class="cards">
+    <div class="card"><div class="ph"><span class="lab">01</span><img src="img/gen_broth_pot.jpg" alt="육수 솥"><span class="ai">시안용 AI 이미지</span></div><h3>육수 <em>6시간</em></h3><p>다시마, 건멸치, 건고추 등 23가지 재료를 솥에서 오래 우립니다.</p></div>
+    <div class="card"><div class="ph"><span class="lab">02</span><img src="img/gen_sprouts.jpg" alt="콩나물"><span class="ai">시안용 AI 이미지</span></div><h3>콩나물 <em>아삭아삭</em></h3><p>끓는 국물에서도 아삭하도록 굵기와 길이를 맞춰 기릅니다.</p></div>
+    <div class="card"><div class="ph"><span class="lab">03</span><img src="img/gen_kkakdugi.jpg" alt="깍두기"><span class="ai">시안용 AI 이미지</span></div><h3>깍두기 <em>한 점</em></h3><p>국내산 무와 천일염으로 담급니다. 국밥에 올려 드세요.</p></div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="head">
+    <h2 class="h2">오늘 뭐 드실래요</h2>
+    <div class="tabs"><span class="on">국밥</span><span>식사</span><span>한 상</span></div>
+  </div>
+  <div class="mgrid">
+    <div class="m"><div class="ph"><img src="img/menu_m2_01.jpg" alt=""><span class="tag y">대표</span></div><h3>콩나물국밥</h3><p>담백한 육수에 아삭한 콩나물</p></div>
+    <div class="m"><div class="ph"><img src="img/menu_m2_02.jpg" alt=""><span class="tag r">얼큰</span></div><h3>김치콩나물국밥</h3><p>잘 익은 김치를 넣어 칼칼하게</p></div>
+    <div class="m"><div class="ph"><img src="img/menu_m2_04.jpg" alt=""><span class="tag r">얼큰</span></div><h3>만두 김치 콩나물국밥</h3><p>김치에 속이 꽉 찬 왕만두</p></div>
+    <div class="m"><div class="ph"><img src="img/menu_m2_06.jpg" alt=""><span class="tag">맑음</span></div><h3>황태 콩나물국밥</h3><p>황태를 넣어 깊어진 국물</p></div>
+    <div class="m"><div class="ph"><img src="img/menu_m2_05.jpg" alt=""><span class="tag">맑음</span></div><h3>굴국밥</h3><p>굴을 넣어 시원한 국물</p></div>
+    <div class="m"><div class="ph"><img src="img/menu_m2_08.jpg" alt=""></div><h3>전주비빔밥</h3><p>나물과 계란을 올린 한 그릇</p></div>
+    <div class="m"><div class="ph"><img src="img/menu_m3_20.jpg" alt=""></div><h3>김치전</h3><p>국밥 옆에 한 장</p></div>
+    <div class="m"><div class="ph"><img src="img/menu_m3_21.jpg" alt=""></div><h3>편육</h3><p>쫄깃한 편육과 무말랭이</p></div>
+  </div>
+  <p class="small">메뉴 사진은 현재 홈페이지의 실제 사진입니다. 가격은 매장마다 다를 수 있습니다.</p>
+</section>
+
+<section class="day">
+  <div class="head"><span class="arc pen">언제 와도 괜찮아요</span><h2 class="h2">하루 네 번, 콩심</h2></div>
+  <div class="slots">
+    <div class="slot s1"><time>아침</time><h3>맑게<br>한 그릇</h3><p>콩나물국밥</p><img src="img/real_timer_menu01.png" alt=""></div>
+    <div class="slot s2"><time>점심</time><h3>든든하게<br>한 그릇</h3><p>만두 김치 콩나물국밥</p><img src="img/real_timer_menu02.png" alt=""></div>
+    <div class="slot s3"><time>저녁</time><h3>여럿이<br>한 상</h3><p>통돼지 양푼 김치전골</p><img src="img/menu_m3_14.jpg" alt=""></div>
+    <div class="slot s4"><time>심야</time><h3>속 풀러<br>한 그릇</h3><p>황태 콩나물국밥</p><img src="img/menu_m2_06.jpg" alt=""></div>
+  </div>
+</section>
+
+<section class="bandwrap">
+  <div class="band">
+    <img src="img/gen_pour_broth.jpg" alt="육수를 붓는 장면">
+    <div class="txt"><span class="pen">주방에서는요</span><h2>솥에서 여섯 시간,<br>그릇에서 오 분</h2></div>
+    <span class="ai" style="right:auto;left:16px">시안용 AI 이미지</span>
+  </div>
+</section>
+
+<section class="store" id="store">
+  <div class="box">
+    <div>
+      <h2 class="h2" style="font-size:56px">우리 동네에도<br>콩심이 있을까요</h2>
+      <div class="search"><span>동네나 역 이름으로 찾기</span><b>찾기</b></div>
+      <div class="filters"><span>24시간</span><span>주차</span><span>포장</span><span>단체석</span></div>
+    </div>
+    <div>
+      <div class="regions">
+        <span class="on">인천 <b>19</b></span><span>경기 <b>18</b></span><span>서울 <b>15</b></span><span>경남 <b>7</b></span><span>충북 <b>3</b></span><span>충남 <b>3</b></span><span>경북 <b>3</b></span><span>부산 <b>2</b></span><span>대구 <b>1</b></span><span>강원 <b>1</b></span><span>전북 <b>1</b></span>
+      </div>
+      <p class="small">전국 73개 매장 · 2025년 말 정보공개서 기준. 필터 항목은 예시이며 매장 정보 확인 후 정합니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fran" id="fran">
+  <div class="box">
+    <div>
+      <h2>콩심을 함께<br>하실 분께</h2>
+      <p>2012년부터 쌓은 운영 방식을 나눕니다.</p>
+      <a class="btn dark" href="#">창업 안내 · 1599-1376</a>
+    </div>
+    <div>
+      <div class="nums">
+        <div><b>12<small>회전</small></b><span>일평균 테이블 회전율</span></div>
+        <div><b>33<small>%</small></b><span>원가율</span></div>
+        <div><b>30<small>%</small></b><span>복수 점포 운영 비율 (수도권)</span></div>
+      </div>
+      <p class="src">현재 본사 홈페이지에 실린 수치입니다. 리뉴얼 때 최신 값으로 다시 확인합니다.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="top">
+    <img class="logo" src="img/real_logo_full.png" alt="콩심">
+    <ul><li>콩심 이야기</li><li>메뉴</li><li>매장 찾기</li><li>창업 안내</li><li>인재채용</li><li>개인정보처리방침</li></ul>
+  </div>
+  <p>㈜맛있는 푸드 · 대표전화 1599-1376 · 인천광역시 남동구 논고개로 85, 9층 902호 (논현동, 골든프라자2)</p>
+  <p class="mock">리뉴얼 시안 B · 내부 검토용. "시안용 AI 이미지" 표시가 있는 사진은 분위기 확인용이며 실제 촬영 컷으로 바꿉니다.</p>
+</footer>
+
+</div>
+</body>
+</html>

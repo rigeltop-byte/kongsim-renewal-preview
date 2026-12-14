@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>콩심 리뉴얼 시안 A · 펄펄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+:root{--ink:#0f0c09;--ink2:#1a1510;--line:rgba(255,240,214,.14);--cream:#f3e9d6;--mute:#b3a58c;--gold:#e8b24a;--red:#c8442b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.serif{font-family:"Noto Serif KR",serif}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.ai{position:absolute;right:14px;bottom:12px;font-size:10px;letter-spacing:.04em;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:3px 8px;border-radius:99px;z-index:3}
+
+/* nav */
+.nav{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:26px max(40px,calc(50% - 600px))}
+.nav .logo{height:46px;filter:brightness(0) invert(1)}
+.nav ul{display:flex;gap:44px;list-style:none;font-size:15px;font-weight:500;letter-spacing:.02em}
+.nav ul a{opacity:.85}
+.nav .btns{display:flex;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:99px;font-size:14px;font-weight:600;border:1px solid rgba(255,240,214,.4)}
+.pill.gold{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+
+/* hero */
+.hero{position:relative;height:900px;overflow:hidden;background:#000}
+.hero .bg{position:absolute;inset:-4%;background:url(img/gen_hero_boil.jpg) 62% 58%/cover no-repeat;animation:slowzoom 18s ease-in-out infinite alternate}
+@keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,6,4,.92) 0%,rgba(8,6,4,.55) 38%,rgba(8,6,4,0) 62%),linear-gradient(0deg,rgba(15,12,9,1) 0%,rgba(15,12,9,0) 26%)}
+.steam{position:absolute;left:54%;top:4%;width:36%;height:52%;z-index:2;pointer-events:none}
+.steam i{position:absolute;bottom:0;width:180px;height:320px;border-radius:50%;background:radial-gradient(ellipse at 50% 70%,rgba(255,255,255,.34),rgba(255,255,255,0) 62%);filter:blur(22px);opacity:0;animation:rise 7s ease-in infinite}
+.steam i:nth-child(1){left:8%;animation-delay:0s}
+.steam i:nth-child(2){left:32%;animation-delay:1.8s;width:220px}
+.steam i:nth-child(3){left:55%;animation-delay:3.4s}
+.steam i:nth-child(4){left:20%;animation-delay:5s;width:260px}
+@keyframes rise{0%{transform:translate(0,60px) scale(.8);opacity:0}30%{opacity:.9}100%{transform:translate(50px,-260px) scale(1.9);opacity:0}}
+.hero .copy{position:absolute;z-index:5;left:max(40px,calc(50% - 600px));top:230px;width:640px}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.22em;color:var(--gold);font-weight:600}
+.eyebrow::before{content:"";width:36px;height:1px;background:var(--gold)}
+.hero h1{font-family:"Noto Serif KR",serif;font-weight:900;font-size:128px;line-height:1.08;letter-spacing:-.04em;margin:26px 0 30px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:19px;line-height:1.75;color:#e2d6bf;max-width:500px}
+.hero .cta{display:flex;gap:12px;margin-top:42px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:60px;padding:0 34px;border-radius:99px;font-size:17px;font-weight:700}
+.btn.gold{background:var(--gold);color:#1a1206}
+.btn.line{border:1px solid rgba(255,240,214,.5)}
+.hero .facts{position:absolute;z-index:5;left:0;right:0;bottom:0;border-top:1px solid var(--line)}
+.hero .facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{padding:26px 0 30px;display:flex;align-items:baseline;gap:16px}
+.fact+.fact{padding-left:36px;border-left:1px solid var(--line)}
+.fact b{font-family:"Noto Serif KR",serif;font-size:34px;font-weight:900;color:var(--gold);letter-spacing:-.02em;white-space:nowrap}
+.fact span{font-size:14px;color:var(--mute);line-height:1.5}
+
+/* marquee */
+.marq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:22px 0;background:var(--ink)}
+.marq div{display:inline-block;animation:mq 36s linear infinite;font-family:"Noto Serif KR",serif;font-size:30px;font-weight:600;color:transparent;-webkit-text-stroke:1px rgba(232,178,74,.7);letter-spacing:.02em}
+.marq span{margin:0 26px;color:var(--gold);-webkit-text-stroke:0;font-size:16px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* pour band */
+.band{position:relative;height:760px;overflow:hidden}
+.band img.full{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,12,9,.96) 2%,rgba(15,12,9,.15) 55%,rgba(15,12,9,.55) 100%)}
+.band .txt{position:absolute;z-index:2;left:0;right:0;bottom:70px}
+.band h2{font-family:"Noto Serif KR",serif;font-weight:900;font-size:84px;line-height:1.15;letter-spacing:-.04em}
+.band h2 em{font-style:normal;color:var(--gold)}
+.band p{margin-top:18px;font-size:18px;color:#d8ccb4;max-width:520px}
+
+/* basics */
+.basics{padding:120px 0 130px}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+.sec-h h2{font-family:"Noto Serif KR",serif;font-weight:900;font-size:60px;line-height:1.2;letter-spacing:-.03em}
+.sec-h p{max-width:360px;color:var(--mute);font-size:16px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.tri figure{position:relative}
+.tri .ph{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px}
+.tri .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.tri figure:hover img{transform:scale(1.06)}
+.tri .no{position:absolute;left:18px;top:14px;font-family:"Noto Serif KR",serif;font-size:15px;letter-spacing:.2em;color:#fff;z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.tri figcaption{padding-top:22px}
+.tri h3{font-family:"Noto Serif KR",serif;font-size:30px;font-weight:900;letter-spacing:-.02em}
+.tri p{margin-top:8px;color:var(--mute);font-size:16px;line-height:1.7}
+.tri figure:nth-child(2){margin-top:70px}
+
+/* menu */
+.menu{background:var(--ink2);padding:120px 0;border-top:1px solid var(--line)}
+.menu .grid{display:grid;grid-template-columns:560px 1fr;gap:80px;align-items:center}
+.plate{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.plate::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(232,178,74,.28),rgba(232,178,74,0) 68%)}
+.plate::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(232,178,74,.35);animation:spin 60s linear infinite}
+.plate img{position:relative;width:96%;z-index:1;animation:spin 80s linear infinite reverse;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.plate .tag{position:absolute;z-index:2;right:2%;top:8%;width:128px;height:128px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;font-family:"Noto Serif KR",serif;font-weight:900;font-size:19px;line-height:1.25;transform:rotate(12deg)}
+.mlist{list-style:none;border-top:1px solid var(--line)}
+.mlist li{display:grid;grid-template-columns:84px 1fr auto;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.mlist img{width:84px;height:84px;border-radius:50%;object-fit:cover}
+.mlist h3{font-family:"Noto Serif KR",serif;font-size:27px;font-weight:900;letter-spacing:-.02em}
+.mlist p{color:var(--mute);font-size:15px}
+.chip{font-size:12px;font-weight:600;letter-spacing:.06em;padding:6px 14px;border-radius:99px;border:1px solid rgba(232,178,74,.5);color:var(--gold);white-space:nowrap}
+.note{margin-top:22px;font-size:13px;color:#8d806b}
+
+/* day */
+.day{padding:120px 0 0}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);margin-top:10px;border-top:1px solid var(--line)}
+.slot{position:relative;min-height:440px;padding:34px 30px;border-right:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.slot:last-child{border-right:0}
+.slot .bgi{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.5;transition:opacity .6s,transform 1.4s}
+.slot:hover .bgi{opacity:.8;transform:scale(1.05)}
+.slot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,12,9,.95) 8%,rgba(15,12,9,.1) 70%)}
+.slot>*:not(.bgi):not(.ai){position:relative;z-index:2}
+.slot time{font-size:13px;letter-spacing:.2em;color:var(--gold);font-weight:600}
+.slot h3{font-family:"Noto Serif KR",serif;font-size:40px;font-weight:900;margin:6px 0 8px}
+.slot p{font-size:15px;color:#d5c9b2}
+
+/* store */
+.store{padding:130px 0}
+.store .grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.store h2{font-family:"Noto Serif KR",serif;font-weight:900;font-size:60px;line-height:1.2;letter-spacing:-.03em}
+.search{margin-top:34px;display:flex;height:68px;border:1px solid rgba(255,240,214,.35);border-radius:99px;overflow:hidden}
+.search span{flex:1;display:flex;align-items:center;padding:0 30px;color:#8d806b;font-size:17px}
+.search b{display:grid;place-items:center;padding:0 34px;background:var(--gold);color:#1a1206;font-size:16px}
+.regions{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.regions div{background:var(--ink);padding:24px 22px}
+.regions b{display:block;font-family:"Noto Serif KR",serif;font-size:38px;font-weight:900;color:var(--gold);line-height:1.1}
+.regions span{font-size:14px;color:var(--mute)}
+
+/* franchise */
+.fran{background:var(--cream);color:#1a1206;padding:100px 0}
+.fran .grid{display:grid;grid-template-columns:420px 1fr;gap:70px;align-items:center}
+.fran h2{font-family:"Noto Serif KR",serif;font-weight:900;font-size:46px;line-height:1.25;letter-spacing:-.03em}
+.fran p{margin-top:14px;color:#5d5140;font-size:16px}
+.fran .btn{margin-top:28px;background:#1a1206;color:var(--cream);height:56px;font-size:16px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border-left:1px solid rgba(26,18,6,.18)}
+.nums div{padding:10px 30px;border-right:1px solid rgba(26,18,6,.18)}
+.nums b{font-family:"Noto Serif KR",serif;font-weight:900;font-size:76px;letter-spacing:-.04em;line-height:1.1}
+.nums b small{font-size:30px}
+.nums span{display:block;font-size:15px;color:#5d5140}
+.src{margin-top:26px;font-size:12px;color:#8a7c66}
+
+footer{padding:70px 0 50px;border-top:1px solid var(--line);font-size:14px;color:#8d806b}
+footer .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:40px}
+footer .logo{height:60px;filter:brightness(0) invert(1);opacity:.9}
+footer ul{display:flex;gap:30px;list-style:none;color:var(--cream)}
+footer .mock{margin-top:18px;font-size:12px;color:#6f6453}
+
+@media (max-width:760px){
+ .wrap{padding:0 20px}
+ .nav{padding:16px 20px}.nav ul{display:none}.nav .logo{height:34px}.pill{height:36px;padding:0 14px;font-size:13px}.nav .btns .pill:first-child{display:none}
+ .hero{height:820px}.hero .bg{background-position:74% 84%;background-size:auto 54%;background-color:#0b0907;inset:0;animation:none}
+ .hero::after{background:linear-gradient(180deg,rgba(11,9,7,1) 0%,rgba(11,9,7,1) 40%,rgba(11,9,7,0) 58%),linear-gradient(0deg,rgba(15,12,9,1) 0%,rgba(15,12,9,0) 20%)}
+ .steam{left:20%;top:44%;width:70%;height:30%}
+ .hero .copy{left:20px;top:96px;width:calc(100% - 40px)}.hero h1{font-size:66px;margin:16px 0 16px}.hero p{font-size:15px}.hero .cta{margin-top:22px}.btn{height:50px;padding:0 24px;font-size:15px}
+ .hero .facts .wrap{grid-template-columns:repeat(3,1fr)}.fact{flex-direction:column;gap:2px;padding:14px 0 16px}.fact+.fact{padding-left:12px}.fact b{font-size:17px}.fact span{font-size:11px}
+ .marq div{font-size:20px}
+ .band{height:520px}.band h2{font-size:42px}.band p{font-size:15px}.band .txt{bottom:36px}
+ .basics,.menu,.store{padding:70px 0}.sec-h{display:block;margin-bottom:30px}.sec-h h2,.store h2{font-size:36px}.sec-h p{margin-top:10px}
+ .tri{grid-template-columns:1fr;gap:36px}.tri figure:nth-child(2){margin-top:0}
+ .menu .grid,.store .grid,.fran .grid{grid-template-columns:1fr;gap:36px}.mlist li{grid-template-columns:64px 1fr;gap:14px}.mlist img{width:64px;height:64px}.mlist h3{font-size:21px}.mlist .chip{display:none}
+ .day{padding-top:70px}.slots{grid-template-columns:1fr 1fr}.slot{min-height:260px;padding:20px}.slot h3{font-size:28px}
+ .regions{grid-template-columns:repeat(2,1fr)}.fran{padding:60px 0}.fran h2{font-size:32px}.nums{grid-template-columns:1fr;border:0}.nums div{padding:14px 0;border:0;border-top:1px solid rgba(26,18,6,.18)}.nums b{font-size:54px}
+ footer .top{display:block}footer ul{margin-top:20px;flex-wrap:wrap;gap:14px 20px}
+}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;left:12px;bottom:12px;z-index:999;background:rgba(0,0,0,.72);color:#fff;font:700 12px/1 Pretendard,sans-serif;padding:10px 14px;border-radius:99px;text-decoration:none">← 시안 3종 비교</a>
+
+<header class="nav">
+  <a href="#"><img class="logo" src="img/real_logo_symbol.png" alt="콩심"></a>
+  <ul>
+    <li><a href="#basics">콩심 이야기</a></li>
+    <li><a href="#menu">메뉴</a></li>
+    <li><a href="#store">매장 찾기</a></li>
+    <li><a href="#">소식</a></li>
+  </ul>
+  <div class="btns">
+    <a class="pill" href="#store">가까운 매장</a>
+    <a class="pill gold" href="#fran">창업 안내</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="bg"></div>
+  <div class="steam"><i></i><i></i><i></i><i></i></div>
+  <div class="copy">
+    <div class="eyebrow">전주식 콩나물국밥 · SINCE 2012</div>
+    <h1>펄펄 끓여,<br><em>5분</em> 안에.</h1>
+    <p>23가지 재료를 6시간 넘게 우린 육수에 아삭한 콩나물을 올립니다. 주문하고 5분이면 뚝배기째 끓으면서 나갑니다.</p>
+    <div class="cta">
+      <a class="btn gold" href="#menu">메뉴 보기</a>
+      <a class="btn line" href="#store">가까운 매장 찾기</a>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact"><b>5분</b><span>주문하고 상에<br>오르기까지</span></div>
+      <div class="fact"><b>23가지 · 6시간</b><span>육수에 들어가는 재료와<br>우리는 시간</span></div>
+      <div class="fact"><b>24시</b><span>밤새 여는 매장은<br>매장 찾기에서 확인</span></div>
+    </div>
+  </div>
+  <span class="ai" style="bottom:118px">시안용 AI 이미지 · 촬영 컷으로 교체</span>
+</section>
+
+<div class="marq"><div>
+  보글보글<span>●</span>후루룩<span>●</span>아삭아삭<span>●</span>뜨끈한 국물<span>●</span>수란 톡<span>●</span>깍두기 한 점<span>●</span>
+  보글보글<span>●</span>후루룩<span>●</span>아삭아삭<span>●</span>뜨끈한 국물<span>●</span>수란 톡<span>●</span>깍두기 한 점<span>●</span>
+  보글보글<span>●</span>후루룩<span>●</span>아삭아삭<span>●</span>뜨끈한 국물<span>●</span>수란 톡<span>●</span>깍두기 한 점<span>●</span>
+  보글보글<span>●</span>후루룩<span>●</span>아삭아삭<span>●</span>뜨끈한 국물<span>●</span>수란 톡<span>●</span>깍두기 한 점<span>●</span>
+</div></div>
+
+<section class="band">
+  <img class="full" src="img/gen_pour_broth.jpg" alt="뚝배기에 육수를 붓는 장면">
+  <div class="txt"><div class="wrap">
+    <h2>솥에서 <em>여섯 시간</em>,<br>그릇에서 오 분.</h2>
+    <p>오래 걸리는 일은 주방에서 미리 해 둡니다. 손님 앞에는 끓는 뚝배기만 놓입니다.</p>
+  </div></div>
+  <span class="ai">시안용 AI 이미지</span>
+</section>
+
+<section class="basics" id="basics">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 class="serif">콩심의 기본,<br>세 가지</h2>
+      <p>국밥 한 그릇에 들어가는 것은 많지 않습니다. 맛은 이 세 가지에서 갈립니다.</p>
+    </div>
+    <div class="tri">
+      <figure>
+        <div class="ph"><span class="no">01</span><img src="img/gen_broth_pot.jpg" alt="육수 솥"><span class="ai">시안용 AI 이미지</span></div>
+        <figcaption><h3>육수</h3><p>다시마, 건멸치, 건고추를 비롯한 23가지 재료를 솥에 넣고 6시간 넘게 우립니다.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><span class="no">02</span><img src="img/gen_sprouts.jpg" alt="콩나물"><span class="ai">시안용 AI 이미지</span></div>
+        <figcaption><h3>콩나물</h3><p>끓여도 아삭함이 남도록 굵기와 길이를 맞춰 기른 콩나물을 씁니다.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><span class="no">03</span><img src="img/gen_kkakdugi.jpg" alt="깍두기"><span class="ai">시안용 AI 이미지</span></div>
+        <figcaption><h3>깍두기</h3><p>국내산 무를 천일염에 절여 담급니다. 국밥 한 숟갈에 한 점씩 올려 드세요.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="grid">
+      <div class="plate">
+        <img src="img/real_timer_menu01.png" alt="콩나물국밥">
+        <div class="tag">콩심<br>대표 국밥</div>
+      </div>
+      <div>
+        <div class="sec-h" style="margin-bottom:34px"><h2 class="serif">오늘은<br>어떤 국밥으로</h2><a class="pill" href="#">전체 메뉴</a></div>
+        <ul class="mlist">
+          <li><img src="img/menu_m2_01.jpg" alt=""><div><h3>콩나물국밥</h3><p>담백한 육수에 아삭한 콩나물, 콩심의 기본</p></div><span class="chip">맑게</span></li>
+          <li><img src="img/menu_m2_04.jpg" alt=""><div><h3>만두 김치 콩나물국밥</h3><p>잘 익은 김치에 속이 꽉 찬 왕만두</p></div><span class="chip">얼큰하게</span></li>
+          <li><img src="img/menu_m2_06.jpg" alt=""><div><h3>황태 콩나물국밥</h3><p>황태를 넣어 국물이 한층 깊은 한 그릇</p></div><span class="chip">속 풀 때</span></li>
+          <li><img src="img/menu_m3_14.jpg" alt=""><div><h3>통돼지 양푼 김치전골</h3><p>두툼한 목살과 잘 익은 김치를 양푼에</p></div><span class="chip">저녁 한 상</span></li>
+          <li><img src="img/menu_m3_21.jpg" alt=""><div><h3>편육</h3><p>쫄깃한 편육에 달달한 무말랭이</p></div><span class="chip">곁들임</span></li>
+        </ul>
+        <p class="note">메뉴 사진은 현재 홈페이지의 실제 사진입니다. 가격은 매장마다 다를 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="day">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 class="serif">하루 네 번,<br>콩심</h2>
+      <p>출근길 해장부터 야근 끝난 밤까지. 시간마다 찾는 그릇이 다릅니다.</p>
+    </div>
+  </div>
+  <div class="slots">
+    <div class="slot"><div class="bgi" style="background-image:url(img/gen_table_spread.jpg);background-position:78% 50%"></div><time>아침</time><h3>맑게 한 그릇</h3><p>콩나물국밥에 날계란 하나</p><span class="ai" style="bottom:auto;top:12px">시안용 AI 이미지</span></div>
+    <div class="slot"><div class="bgi" style="background-image:url(img/gen_spoon_lift.jpg)"></div><time>점심</time><h3>든든하게</h3><p>만두 김치 콩나물국밥</p><span class="ai" style="bottom:auto;top:12px">시안용 AI 이미지</span></div>
+    <div class="slot"><div class="bgi" style="background-image:url(img/gen_jeongol.jpg);background-position:30% 50%"></div><time>저녁</time><h3>한 상 차려</h3><p>양푼 김치전골과 편육</p><span class="ai" style="bottom:auto;top:12px">시안용 AI 이미지</span></div>
+    <div class="slot"><div class="bgi" style="background-image:url(img/gen_macro_boil.jpg)"></div><time>심야</time><h3>속 풀러</h3><p>황태 콩나물국밥</p><span class="ai" style="bottom:auto;top:12px">시안용 AI 이미지</span></div>
+  </div>
+</section>
+
+<section class="store" id="store">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="eyebrow">매장 찾기</div>
+        <h2 class="serif" style="margin-top:22px">가까운 콩심은<br>어디에 있을까요</h2>
+        <div class="search"><span>동네 이름이나 역 이름을 입력하세요</span><b>찾기</b></div>
+        <p class="note">전국 73개 매장 · 2025년 말 정보공개서 기준. 영업시간은 매장마다 다릅니다.</p>
+      </div>
+      <div class="regions">
+        <div><b>19</b><span>인천</span></div><div><b>18</b><span>경기</span></div><div><b>15</b><span>서울</span></div><div><b>7</b><span>경남</span></div>
+        <div><b>3</b><span>충북</span></div><div><b>3</b><span>충남</span></div><div><b>3</b><span>경북</span></div><div><b>5</b><span>부산·대구·강원·전북</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fran" id="fran">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h2>콩심을 함께<br>하실 분께</h2>
+        <p>2012년부터 국밥을 끓이며 쌓은 운영 방식을 그대로 나눕니다.</p>
+        <a class="btn" href="#">창업 안내 보기 · 1599-1376</a>
+      </div>
+      <div>
+        <div class="nums">
+          <div><b>12<small>회전</small></b><span>일평균 테이블 회전율</span></div>
+          <div><b>33<small>%</small></b><span>원가율</span></div>
+          <div><b>30<small>%</small></b><span>복수 점포 운영 비율 (수도권)</span></div>
+        </div>
+        <p class="src">현재 본사 홈페이지에 실린 수치입니다. 리뉴얼 때 최신 값으로 다시 확인합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo" src="img/real_logo_full.png" alt="콩나물국밥 전문점 콩심">
+      <ul><li>콩심 이야기</li><li>메뉴</li><li>매장 찾기</li><li>창업 안내</li><li>인재채용</li><li>개인정보처리방침</li></ul>
+    </div>
+    <p>㈜맛있는 푸드 · 대표전화 1599-1376 · 인천광역시 남동구 논고개로 85, 9층 902호 (논현동, 골든프라자2)</p>
+    <p class="mock">리뉴얼 시안 A · 내부 검토용. "시안용 AI 이미지" 표시가 있는 사진은 분위기 확인용이며 실제 촬영 컷으로 바꿉니다.</p>
+  </div>
+</footer>
+</body>
+</html>
