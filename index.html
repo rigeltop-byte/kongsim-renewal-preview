@@ -49,6 +49,18 @@ tbody th{width:150px;color:#5f5a52;font-weight:700}
 .thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:6px}
 .thumbs figure{font-size:12px;color:#5f5a52}
 .thumbs img{display:block;width:100%;height:210px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid #dcd8d0}
+.fr{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+.fr .shot{border:1px solid #dcd8d0;border-radius:12px;overflow:hidden}
+.fr .pair{padding:14px 0 0;grid-template-columns:1fr 150px}
+.fr .tones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fr .tones img{display:block;width:100%;border:1px solid #dcd8d0;border-radius:8px}
+.fr ol{font-size:14.5px;padding-left:20px}.fr ol li{margin:4px 0}
+.fr h3,.sub{font-size:13px;letter-spacing:.06em;color:#7a746a;margin:18px 0 8px}
+.fr h3:first-child{margin-top:0}
+.fr .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.fr .open{margin-top:0}.fr .open.line{background:#fff;color:#1d1b18;border:1.5px solid #1d1b18}
+.ref td a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:1100px){.fr{grid-template-columns:1fr}}
 @media (max-width:1100px){.cols,.two{grid-template-columns:1fr}.thumbs{grid-template-columns:repeat(2,1fr)}header{display:block}}
 </style>
 </head>
@@ -57,7 +69,7 @@ tbody th{width:150px;color:#5f5a52;font-weight:700}
 <header>
   <div>
     <h1>콩심 홈페이지 리뉴얼 시안 3종</h1>
-    <div class="meta">2026-12-14 · 메인 페이지 기준 · PC 1440px, 모바일 390px · 내부 검토용</div>
+    <div class="meta">2026-12-14 · 메인 페이지 기준 · PC 1440px, 모바일 390px · 내부 검토용 · <a href="#fr">가맹 사이트 시안 1종 추가</a></div>
   </div>
   <p>세 안 모두 첫 화면 팝업과 가맹 문구를 걷어내고 음식 한 컷을 맨 앞에 둠. 페이지 구성(첫 화면 → 기본 세 가지 → 메뉴 → 하루 네 번 → 매장 찾기 → 창업)은 같음. 사진 쓰는 방식과 글자·색만 다르게 잡음. 각 시안 파일을 열면 김, 그릇 회전, 흐르는 띠 같은 움직임까지 확인 가능.</p>
 </header>
@@ -133,6 +145,67 @@ tbody th{width:150px;color:#5f5a52;font-weight:700}
   </div>
 </div>
 
+<section class="t" id="fr">
+  <h2>가맹(창업 안내) 사이트 시안 · 2026-12-14 추가</h2>
+  <p style="font-size:14.5px;color:#5f5a52;margin:-6px 0 18px;max-width:980px">국내 프랜차이즈 가맹 사이트 10곳의 구조를 보고 엮은 한 페이지 시안. 크기 자랑 대신 창업비 항목, 매장 손익, 계약 전에 받는 서류를 먼저 펼쳐 보이는 구성. 계산기, 매장 탭, 질문 접기, 상담 폼이 실제로 움직임. 색과 글꼴은 메인 시안 A·B·C 어느 쪽으로 정해져도 따라가도록 세 가지 톤을 넣음.</p>
+  <div class="fr">
+    <div>
+      <a class="shot" href="franchise.html" style="display:block"><img src="img/shot_fr_pc_top.jpg" alt="가맹 시안 첫 화면"></a>
+      <div class="pair">
+        <div><div class="scroll"><img src="img/shot_fr_pc_full.jpg" alt=""></div><div class="cap">PC 전체 (안에서 스크롤)</div></div>
+        <figure><img src="img/shot_fr_m_top.jpg" alt=""><div class="cap">모바일</div></figure>
+      </div>
+    </div>
+    <div>
+      <h3>페이지 구성</h3>
+      <ol>
+        <li>첫 화면: "잘되는 매장 하나만 보여드리지 않습니다" (콩심 기존 문구에서 가져옴)</li>
+        <li>한눈에: 2012년 시작, 가맹점 73곳, 20평 창업비, 계약 3년</li>
+        <li>하루 네 번: 아침·점심·저녁·심야 메뉴와 운영 방식</li>
+        <li>창업비: 평형별 항목 표 + 준비 자금 계산 + 표에 없는 돈</li>
+        <li>매장 손익: 세 매장 한 달 손익 + 가맹점 평균 + 읽을 때 주의할 점</li>
+        <li>본사가 하는 일: 점포, 교육, 오픈, 운영</li>
+        <li>절차 8단계: 정보공개서를 읽는 14일을 단계로 넣음</li>
+        <li>상담 전 확인, 점주 이야기(자리만), 자주 묻는 질문 9개</li>
+        <li>상담 신청 폼 + 따라다니는 전화·상담 버튼</li>
+      </ol>
+      <h3>톤 바꿔 보기 (화면 왼쪽 아래 버튼으로도 전환)</h3>
+      <div class="tones">
+        <a href="franchise.html?t=a"><img src="img/shot_fr_pc_top_a.jpg" alt="A 톤"><div class="cap">A 펄펄 톤</div></a>
+        <a href="franchise.html?t=c"><img src="img/shot_fr_pc_top_c.jpg" alt="C 톤"><div class="cap">C 한 그릇 크게 톤</div></a>
+      </div>
+      <div class="btns"><a class="open" href="franchise.html">가맹 시안 열기 (B 톤)</a><a class="open line" href="franchise.html?t=a">A 톤</a><a class="open line" href="franchise.html?t=c">C 톤</a></div>
+    </div>
+  </div>
+  <div class="sub">국내 가맹 사이트 10곳에서 본 것과 옮긴 것 · 2026-12-14 확인</div>
+  <table class="ref">
+    <thead><tr><th>브랜드</th><th>본 것</th><th>시안에 옮긴 것</th></tr></thead>
+    <tbody>
+      <tr><th><a href="https://franchise.hsd.co.kr/">한솥도시락</a></th><td>창업 전용 사이트. 지표 5개에 '법적 분쟁 건수', '5년 이상 운영률'. 우수 매장 매출 아래 단서. 하단 고정 문의 바</td><td>창업 안내를 손님용 사이트와 분리, 숫자 줄, 따라다니는 버튼</td></tr>
+      <tr><th><a href="https://composecoffee.com/composefranchise">컴포즈커피</a></th><td>한 장 긴 스크롤, 상단 메뉴가 구역으로 이동. 비용 그래프에 정보공개서 출처. 절차에 '숙고 기간 후 계약'</td><td>한 장 구성과 구역 이동 메뉴, 숫자마다 출처 표시, 폼의 신규/업종 변경</td></tr>
+      <tr><th><a href="https://yeokjeonfnc.com/franchise">역전할머니맥주</a></th><td>지표 → 연혁 → 경쟁력 3 → Q&amp;A → 절차 9 → 비용 → 창업 가능 상권 → 폼(예산, 점포 유무, 오픈 시기)</td><td>질문 구역, 폼에서 점포 유무와 오픈 시기를 미리 받기</td></tr>
+      <tr><th><a href="https://www.mega-mgccoffee.com/startup/cost">메가MGC커피</a></th><td>개설비용 표(항목, 내용, 금액, 비고)</td><td>창업비 표의 칸 구성</td></tr>
+      <tr><th><a href="https://www.momstouch.co.kr/franchise/open.php">맘스터치</a></th><td>점포 조건을 숫자로(실면적 66㎡ 이상). 보증금 '해지 시 반환' 표기</td><td>'상담 전에 따져 볼 조건', 보증금 설명</td></tr>
+      <tr><th><a href="https://frankburger.co.kr/html/fran_3.html">프랭크버거</a></th><td>창업안내 6쪽, 하단 고정 빠른 문의. 콩심 현 사이트와 주소 체계가 같음</td><td>여러 쪽으로 나누지 않고 한 장으로 합침</td></tr>
+      <tr><th><a href="https://www.bonif.co.kr/founding/info">본아이에프(본죽)</a></th><td>선배 사장님 이야기를 맨 앞에, 매장 이름 공개. 본사 팀 소개</td><td>점주 이야기 구역(자리만 잡음), 본사가 하는 일 4칸</td></tr>
+      <tr><th><a href="https://www.isaac-toast.co.kr/membership/costs.php">이삭토스트</a></th><td>개점 필요 서류 안내. 월 로열티를 숫자로 표기</td><td>'미리 챙길 서류', '표에 없는 돈'</td></tr>
+      <tr><th><a href="http://www.hyundaiok.com/franchise/01">현대옥</a></th><td>절차 표에 정보공개서, 인근 가맹점 10곳 문서, 가맹금 예치를 단계로 적음</td><td>절차의 '읽어 보는 14일', 계약 전에 받는 서류</td></tr>
+      <tr><th><a href="http://www.passionkorea.co.kr/franchise/franchise.asp">열정국밥</a></th><td>'투자금 회수 5개월' 같은 숫자를 첫 화면에</td><td>옮기지 않음. 수익을 약속하는 문구는 쓰지 않음</td></tr>
+    </tbody>
+  </table>
+  <div class="sub">가맹 시안에서 확인이 필요한 것</div>
+  <div class="two" style="grid-template-columns:1fr">
+    <ul>
+      <li>창업비 표: 현 홈페이지 값(20·30·40평). 평형 기준과 정보공개서 값(9,155만 원, 83㎡)의 차이, 로열티 금액, 진행 중인 행사</li>
+      <li>매장 손익 3곳: 현 홈페이지 표를 옮김. 기준 연·월, 점주 인건비·이자·감가상각 포함 여부. 홈페이지에 싣는 방식이 가맹사업법 제9조(서면 제공)에 맞는지 가맹거래사·변호사 검토</li>
+      <li>세 매장 모두 가맹점 평균(2025년 연 4억 8,425만 원)보다 매출이 높아 평균을 옆에 같이 적어 둠</li>
+      <li>가맹점 수 73곳(2025년 말), 가맹금 납부 방식, 접수 뒤 순서, 개인정보 보유 기간</li>
+      <li>회전율 12회전·원가율 33%·복수 점포 30%는 근거 확인 전이라 가맹 시안에는 넣지 않음</li>
+      <li>상담 폼은 전송되지 않음. "시안용 AI 이미지" 3장(첫 화면, 육수 솥, 콩나물)은 촬영 컷으로 교체</li>
+    </ul>
+  </div>
+</section>
+
 <section class="t">
   <h2>한눈에 비교</h2>
   <table>
@@ -143,7 +216,7 @@ tbody th{width:150px;color:#5f5a52;font-weight:700}
       <tr><th>새 촬영 필요 컷</th><td>9컷 (첫 화면은 5~8초 영상 권장)</td><td>5컷</td><td>2컷 (근접 1, 저녁 한 상 1)</td></tr>
       <tr><th>현재 로고·색과의 거리</th><td>멂 (먹색·금색)</td><td>중간 (미색·노랑)</td><td>가까움 (노랑·빨강)</td></tr>
       <tr><th>어울리는 손님 장면</th><td>저녁, 해장, 술자리 뒤</td><td>아침, 점심, 혼밥</td><td>점심, 젊은 층, 배달 앱</td></tr>
-      <tr><th>창업 안내 노출</th><td colspan="3">세 안 공통: 상단 버튼 1개 + 맨 아래 숫자 3개 구역. 첫 화면에서는 뺌</td></tr>
+      <tr><th>창업 안내 노출</th><td colspan="3">세 안 공통: 상단 버튼 1개 + 맨 아래 숫자 3개 구역. 첫 화면에서는 뺌. 맨 아래 버튼은 가맹 사이트 시안으로 연결</td></tr>
     </tbody>
   </table>
 </section>

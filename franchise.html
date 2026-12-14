@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="ko" data-theme="b" data-src="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>콩심 창업 안내 · 가맹 사이트 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<!--
+  콩심 가맹(창업 안내) 사이트 시안 · 2026-12-14
+  한 페이지 구성: 첫 화면 → 한눈에 → 하루 네 번 → 창업비 계산 → 매장 손익 → 본사가 하는 일 → 절차 → 맞는지 확인 → 점주 이야기 → 자주 묻는 질문 → 상담 신청
+  색·글꼴은 아래 [data-theme] 세 묶음만 바꾸면 메인 시안 A·B·C 어느 쪽에도 맞춰짐
+  숫자는 전부 스크립트 맨 위 DATA 한 곳에 있음. 구현할 때 이 값만 관리 화면에서 고치게 연결
+  class="src"(출처), class="chk"(확인 필요)는 검토용 표시. 실제 배포 때는 <html data-src="off">
+-->
+<style>
+:root,[data-theme="b"]{
+  --bg:#f7f1e3;--paper:#fffaf0;--ink:#2a2118;--mute:#7c6f5e;--line:rgba(42,33,24,.14);
+  --accent:#f4c430;--on-accent:#2a2118;--point:#c8442b;
+  --btn:#2a2118;--on-btn:#f7f1e3;
+  --deep:#2a2118;--on-deep:#f7f1e3;--deep-mute:#b9ab95;--deep-line:rgba(247,241,227,.16);--deep-card:rgba(247,241,227,.06);
+  --r:28px;--r-s:16px;--bw:0px;
+  --disp:"Pretendard Variable",Pretendard,sans-serif;--disp-w:800;--disp-ls:-.045em;--disp-lh:1.14;
+  --seg1:#c8442b;--seg2:#e9a15b;--seg3:#b9ab95;--seg4:#7c6f5e;--seg5:#f4c430;
+  --logo-filter:none;
+}
+[data-theme="a"]{
+  --bg:#0f0c09;--paper:#1a1510;--ink:#f3e9d6;--mute:#b3a58c;--line:rgba(255,240,214,.16);
+  --accent:#e8b24a;--on-accent:#0f0c09;--point:#e8b24a;
+  --btn:#e8b24a;--on-btn:#0f0c09;
+  --deep:#f3e9d6;--on-deep:#1a1510;--deep-mute:#6f6350;--deep-line:rgba(26,21,16,.18);--deep-card:rgba(26,21,16,.05);
+  --r:6px;--r-s:4px;--bw:1px;
+  --disp:"Noto Serif KR",serif;--disp-w:900;--disp-ls:-.035em;--disp-lh:1.22;
+  --seg1:#c8442b;--seg2:#d98a4a;--seg3:#a8997f;--seg4:#5f5444;--seg5:#e8b24a;
+  --logo-filter:brightness(0) invert(1);
+}
+[data-theme="c"]{
+  --bg:#ffc629;--paper:#fff4d6;--ink:#17120c;--mute:#4d3b22;--line:rgba(23,18,12,.24);
+  --accent:#e03a1e;--on-accent:#fff4d6;--point:#e03a1e;
+  --btn:#e03a1e;--on-btn:#fff4d6;
+  --deep:#17120c;--on-deep:#fff4d6;--deep-mute:#c9b98f;--deep-line:rgba(255,244,214,.2);--deep-card:rgba(255,244,214,.07);
+  --r:22px;--r-s:14px;--bw:2.5px;
+  --disp:"Black Han Sans","Pretendard Variable",sans-serif;--disp-w:400;--disp-ls:-.01em;--disp-lh:1.16;
+  --seg1:#e03a1e;--seg2:#ff8a4c;--seg3:#c9b98f;--seg4:#8a7a58;--seg5:#ffc629;
+  --logo-filter:none;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all;transition:background .35s,color .35s}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 36px}
+section{padding:112px 0}
+.disp{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-ls);line-height:var(--disp-lh)}
+h2.disp{font-size:54px}
+.eye{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;letter-spacing:.02em;color:var(--point);margin-bottom:16px}
+.eye::before{content:"";width:22px;height:2px;background:currentColor}
+.lead{font-size:19px;color:var(--mute);max-width:640px;margin-top:18px;font-weight:500}
+.card{background:var(--paper);border-radius:var(--r);border:var(--bw) solid var(--ink)}
+[data-theme="a"] .card{border-color:var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:60px;padding:0 30px;border-radius:99px;font-size:17px;font-weight:700;transition:transform .2s,opacity .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--btn);color:var(--on-btn)}
+.btn.sec{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
+[data-theme="a"] .btn{border-radius:4px}
+.src,.chk{display:inline-flex;align-items:center;font-style:normal;font-size:11.5px;font-weight:700;line-height:1;padding:4px 8px;border-radius:99px;margin-left:6px;vertical-align:middle;white-space:nowrap;letter-spacing:0}
+.src{color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+.chk{color:#fff;background:#b23a1f}
+.deep .src{color:var(--deep-mute);box-shadow:inset 0 0 0 1px var(--deep-line)}
+[data-src="off"] .src,[data-src="off"] .chk{display:none}
+.ai{position:absolute;right:14px;bottom:12px;font-size:10.5px;letter-spacing:.03em;color:rgba(255,255,255,.88);background:rgba(0,0,0,.5);padding:4px 9px;border-radius:99px;z-index:3}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* 헤더 */
+.hd{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd .in{display:flex;align-items:center;gap:28px;height:76px}
+.hd .logo{height:40px;filter:var(--logo-filter)}
+.hd .brand{display:flex;align-items:center;gap:12px}
+.hd .brand span{font-size:13px;font-weight:800;padding:5px 11px;border-radius:99px;background:var(--accent);color:var(--on-accent)}
+.hd nav{display:flex;gap:2px;margin-left:auto;font-size:15px;font-weight:600}
+.hd nav a{padding:9px 14px;border-radius:99px;color:var(--mute);transition:color .2s,background .2s}
+.hd nav a:hover,.hd nav a.on{color:var(--ink);background:var(--line)}
+.hd .tel{font-weight:800;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.hd .btn{height:46px;padding:0 20px;font-size:15px}
+
+/* 첫 화면 */
+.hero{padding:64px 0 96px}
+.hero .g{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero h1{font-size:78px}
+.hero h1 u{text-decoration:none;background:linear-gradient(transparent 64%,var(--accent) 64%);padding:0 6px;margin:0 -6px}
+[data-theme="a"] .hero h1{font-size:64px}
+[data-theme="a"] .hero h1 u{background:none;color:var(--accent);padding:0;margin:0}
+[data-theme="c"] .hero h1 u{background:none;color:var(--accent);padding:0;margin:0}
+.hero .lead{font-size:20px;max-width:540px}
+.hero .cta{display:flex;gap:10px;margin-top:36px;flex-wrap:wrap}
+.hero .call{margin-top:22px;font-size:15px;color:var(--mute)}
+.hero .call b{color:var(--ink);font-size:18px;margin:0 4px}
+.hero .pic{position:relative;aspect-ratio:4/4.6;border-radius:var(--r);overflow:hidden;border:var(--bw) solid var(--ink)}
+[data-theme="a"] .hero .pic{border-color:var(--line)}
+.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:32% 50%;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.06)}}
+.hero .note{position:absolute;left:18px;top:18px;z-index:3;max-width:270px;background:var(--paper);color:var(--ink);border-radius:var(--r-s);padding:16px 18px;font-size:14.5px;line-height:1.5;font-weight:600;border:var(--bw) solid var(--ink)}
+[data-theme="a"] .hero .note{border-color:var(--line)}
+.hero .note b{display:block;font-size:12px;color:var(--point);letter-spacing:.04em;margin-bottom:4px}
+
+/* 한눈에 */
+.glance{padding:0 0 32px}
+.glance .g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{padding:28px 28px 26px}
+.stat .n{font-size:50px;white-space:nowrap}
+.stat .n small{font-size:.44em;margin-left:3px;letter-spacing:0;font-family:"Pretendard Variable",sans-serif;font-weight:800}
+.stat p{font-size:15.5px;margin-top:8px;font-weight:600}
+.stat .s{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-top:6px;line-height:1.5}
+.stat .tags{margin-top:12px}.stat .tags .src,.stat .tags .chk{margin:0 4px 0 0}
+
+/* 하루 네 번 */
+.why .top{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
+.day{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px}
+.day .t{position:relative;overflow:hidden;padding:22px 22px 0}
+.day .t span{font-size:13px;font-weight:800;color:var(--point)}
+.day .t h3{font-size:25px;margin-top:2px}
+.day .t p{font-size:14.5px;color:var(--mute);margin-top:6px;min-height:46px}
+.day .t img{width:78%;margin:6px auto -22%;border-radius:50%;aspect-ratio:1;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.day .t:hover img{transform:translateY(-10px) rotate(8deg)}
+.hand{font-family:"Nanum Pen Script",cursive;font-size:30px;color:var(--point);line-height:1.1;transform:rotate(-3deg);display:inline-block}
+[data-theme="a"] .hand,[data-theme="c"] .hand{font-family:inherit;font-size:16px;font-weight:700;transform:none}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.op{display:grid;grid-template-columns:200px 1fr;overflow:hidden}
+.op .im{position:relative;min-height:210px}
+.op .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.op .tx{padding:30px 30px 28px}
+.op h3{font-size:28px}
+.op p{font-size:16px;color:var(--mute);margin-top:10px}
+
+/* 창업비 */
+.cost .g{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;margin-top:48px;align-items:start}
+.seg{display:inline-flex;padding:5px;border-radius:99px;background:var(--line);gap:4px}
+.seg button{height:44px;padding:0 22px;border-radius:99px;font-weight:700;font-size:15.5px;color:var(--mute);transition:.2s}
+.seg button[aria-pressed="true"]{background:var(--btn);color:var(--on-btn)}
+[data-theme="a"] .seg,[data-theme="a"] .seg button{border-radius:4px}
+.tbl{padding:30px 32px}
+.tbl .hd2{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.tbl .hd2 small{font-size:13px;color:var(--mute)}
+.row{display:grid;grid-template-columns:150px 1fr 110px;gap:16px;align-items:center;padding:17px 0;border-top:1px solid var(--line)}
+.row b{font-size:17px}
+.row span{font-size:14.5px;color:var(--mute);line-height:1.5}
+.row .v{text-align:right;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
+.row .bar{grid-column:1/-1;height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:-6px}
+.row .bar i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:20px;margin-top:4px}
+.sum b{font-size:17px}
+.sum .n{font-size:44px}
+.calc{padding:30px 28px;position:sticky;top:100px}
+.calc h3{font-size:26px}
+.calc .ln{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line);font-size:15.5px}
+.calc .ln:first-of-type{margin-top:16px}
+.calc .ln b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc label.tg{display:flex;align-items:center;gap:10px;cursor:pointer}
+.calc input[type=checkbox]{appearance:none;width:42px;height:24px;border-radius:99px;background:var(--line);position:relative;transition:.2s;flex:none;cursor:pointer}
+.calc input[type=checkbox]::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--paper);transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.calc input[type=checkbox]:checked{background:var(--btn)}
+.calc input[type=checkbox]:checked::after{left:21px}
+.calc .inp{display:flex;align-items:center;gap:6px}
+.calc .inp input{width:104px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:transparent;text-align:right;padding:0 10px;font-weight:700}
+.calc .inp input:focus{outline:2px solid var(--accent);border-color:transparent}
+.calc .tot{margin-top:6px;border-top:2px solid var(--ink);padding-top:18px}
+.calc .tot span{font-size:14px;color:var(--mute)}
+.calc .tot .n{font-size:40px;display:block;margin-top:2px}
+.calc .fine{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.55}
+.calc .btn{width:100%;margin-top:18px;height:56px}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.extra .card{padding:26px 28px}
+.extra h4{font-size:18px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips i{font-style:normal;font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line)}
+.extra p,.extra li{font-size:15px;color:var(--mute)}
+.extra ul{list-style:none}
+.extra li{padding-left:14px;position:relative;margin-top:6px}
+.extra li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--point)}
+
+/* 매장 손익 */
+.deep{background:var(--deep);color:var(--on-deep)}
+.deep .lead{color:var(--deep-mute)}
+.deep .eye{color:var(--seg5)}
+[data-theme="a"] .deep .eye{color:#b23a1f}
+.pnl .g{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;margin-top:44px;align-items:start}
+.pnl .box{background:var(--deep-card);border:1px solid var(--deep-line);border-radius:var(--r);padding:30px 32px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{padding:12px 18px;border-radius:99px;font-weight:700;font-size:15px;color:var(--deep-mute);box-shadow:inset 0 0 0 1px var(--deep-line);transition:.2s;text-align:left}
+.tabs button small{display:block;font-size:12px;font-weight:500;opacity:.8}
+.tabs button[aria-selected="true"]{background:var(--on-deep);color:var(--deep);box-shadow:none}
+[data-theme="a"] .tabs button{border-radius:4px}
+.sales{display:flex;align-items:baseline;gap:14px;margin:30px 0 18px;flex-wrap:wrap}
+.sales span{font-size:15px;color:var(--deep-mute)}
+.sales .n{font-size:52px}
+.stack{display:flex;height:64px;border-radius:14px;overflow:hidden;gap:3px}
+.stack i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;font-weight:800;color:#1b140d;width:0;transition:width .8s cubic-bezier(.2,.7,.2,1);overflow:hidden;white-space:nowrap}
+.stack i:nth-child(1){background:var(--seg1);color:#fff}.stack i:nth-child(2){background:var(--seg2)}.stack i:nth-child(3){background:var(--seg3)}.stack i:nth-child(4){background:var(--seg4);color:#fff}.stack i:nth-child(5){background:var(--seg5)}
+.prow{display:grid;grid-template-columns:18px 1fr auto 64px;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--deep-line);font-size:16px}
+.prow:first-child{border-top:0;margin-top:14px}
+.prow .dot{width:12px;height:12px;border-radius:4px}
+.prow small{display:block;font-size:13px;color:var(--deep-mute);font-weight:500}
+.prow .a{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.prow .p{text-align:right;font-variant-numeric:tabular-nums;color:var(--deep-mute)}
+.prow.last{border-top:2px solid var(--on-deep)}
+.prow.last b,.prow.last .a{font-size:19px}
+.side .box+.box{margin-top:16px}
+.side h3{font-size:22px;margin-bottom:12px}
+.side ul{list-style:none}
+.side li{font-size:15px;color:var(--deep-mute);padding-left:16px;position:relative;margin-top:10px;line-height:1.6}
+.side li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--seg5)}
+[data-theme="a"] .side li::before{background:#b23a1f}
+.side li b{color:var(--on-deep)}
+.avg .n{font-size:38px;display:block}
+.avg p{font-size:14.5px;color:var(--deep-mute);margin-top:8px}
+
+/* 본사가 하는 일 */
+.sup .g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.sup .c{padding:28px 26px 30px;position:relative}
+.sup .c .no{font-size:15px;font-weight:800;color:var(--point)}
+.sup .c h3{font-size:30px;margin:6px 0 12px}
+.sup .c p{font-size:15.5px;color:var(--mute)}
+.sup .c .tags{margin-top:14px}.sup .c .tags .src{margin:0 4px 0 0}
+
+/* 절차 */
+.steps .g{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.steps .l{position:sticky;top:110px}
+.docs{padding:26px 28px;margin-top:32px}
+.docs h4{font-size:17px;margin-bottom:8px}
+.docs li{font-size:15px;color:var(--mute);list-style:none;padding-left:14px;position:relative;margin-top:6px}
+.docs li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--point)}
+.tl{list-style:none;position:relative}
+.tl::before{content:"";position:absolute;left:23px;top:24px;bottom:24px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 30px 76px}
+.tl li:last-child{padding-bottom:0}
+.tl .no{position:absolute;left:0;top:0;width:48px;height:48px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink);display:grid;place-items:center;font-weight:800;font-size:17px}
+[data-theme="a"] .tl .no{box-shadow:inset 0 0 0 1px var(--mute)}
+.tl h3{font-size:25px;padding-top:6px}
+.tl p{font-size:16px;color:var(--mute);margin-top:6px}
+.tl .when{font-size:13px;font-weight:800;color:var(--point);margin-left:8px;font-family:"Pretendard Variable",sans-serif;letter-spacing:0}
+.tl li.wait .no{background:var(--accent);color:var(--on-accent);box-shadow:none}
+.tl li.wait .in{background:var(--accent);color:var(--on-accent);border-radius:var(--r-s);padding:20px 24px}
+.tl li.wait h3{padding-top:0}
+.tl li.wait p{color:inherit;opacity:.9}
+.tl li.wait .src{color:inherit;box-shadow:inset 0 0 0 1px currentColor;opacity:.75}
+
+/* 맞는지 확인 */
+.fit{padding-top:0}
+.fit .box{padding:44px 48px;display:grid;grid-template-columns:.7fr 1.3fr;gap:48px;align-items:center}
+.fit h2{font-size:40px}
+.fit ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+.fit li{font-size:16px;padding-left:34px;position:relative}
+.fit li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink)}
+.fit li::after{content:"";position:absolute;left:7px;top:7px;width:8px;height:5px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg)}
+.fit li small{display:block;color:var(--mute);font-size:14px}
+
+/* 점주 이야기 */
+.own .g{display:grid;grid-template-columns:repeat(3,1fr) 1.15fr;gap:16px;margin-top:44px}
+.slot{border:2px dashed var(--line);border-radius:var(--r);padding:26px 24px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between}
+.slot .ph{aspect-ratio:4/3;border-radius:var(--r-s);background:repeating-linear-gradient(135deg,var(--line) 0 10px,transparent 10px 20px);display:grid;place-items:center;font-size:13px;color:var(--mute);font-weight:700;text-align:center;padding:10px}
+.slot p{font-size:14.5px;color:var(--mute);margin-top:14px}
+.slot b{display:block;color:var(--ink);font-size:16px}
+.near{padding:28px 28px 0;overflow:hidden;display:flex;flex-direction:column}
+.near h3{font-size:26px}
+.near p{font-size:15.5px;color:var(--mute);margin-top:10px}
+.near a.lk{font-weight:800;margin-top:14px;display:inline-block;border-bottom:2px solid var(--accent)}
+.near .ph2{position:relative;margin:18px -28px 0;flex:1;min-height:150px;background:#fff}
+.near .ph2 img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.near .ph2 span{position:absolute;left:12px;bottom:10px;font-size:11px;background:rgba(0,0,0,.6);color:#fff;padding:4px 9px;border-radius:99px}
+
+/* 자주 묻는 질문 */
+.faq .g{display:grid;grid-template-columns:.7fr 1.3fr;gap:64px;align-items:start}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;font-size:20px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);transition:transform .25s;margin-right:6px}
+.faq details[open] summary::after{transform:rotate(225deg)}
+.faq details p{font-size:16.5px;color:var(--mute);padding:0 60px 26px 4px}
+
+/* 상담 신청 */
+.apply .g{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.apply .tel2{font-size:50px;margin-top:30px;display:block}
+.apply ol{list-style:none;margin-top:30px;counter-reset:s}
+.apply ol li{counter-increment:s;position:relative;padding:0 0 18px 44px;font-size:16px;color:var(--deep-mute)}
+.apply ol li b{color:var(--on-deep);display:block}
+.apply ol li::before{content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--deep-line);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--on-deep)}
+form.f{background:var(--paper);color:var(--ink);border-radius:var(--r);padding:36px 38px;border:var(--bw) solid var(--ink)}
+[data-theme="a"] form.f,[data-theme="a"] .done{background:#fffaf0;color:#1a1510;--ink:#1a1510;--mute:#6f6350;--line:rgba(26,21,16,.18);--paper:#fffaf0;--btn:#1a1510;--on-btn:#f3e9d6;--accent:#e8b24a;--point:#b23a1f;border-color:rgba(26,21,16,.18)}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fd{margin-bottom:18px}
+.fd>label,.fd>.lb{display:block;font-size:14.5px;font-weight:700;margin-bottom:7px}
+.fd em{font-style:normal;color:var(--point);margin-left:3px}
+.fd input[type=text],.fd input[type=tel],.fd input[type=email],.fd select,.fd textarea{width:100%;height:54px;border-radius:12px;border:1.5px solid var(--line);background:transparent;padding:0 16px;font-size:16px}
+.fd textarea{height:110px;padding:14px 16px;resize:vertical}
+.fd input:focus,.fd select:focus,.fd textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.fd.bad input,.fd.bad select{border-color:var(--point)}
+.fd .er{display:none;font-size:13px;color:var(--point);font-weight:700;margin-top:6px}
+.fd.bad .er{display:block}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.pick label{cursor:pointer}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick span{display:inline-flex;align-items:center;height:46px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:15px;font-weight:600;transition:.15s}
+.pick input:checked+span{background:var(--btn);color:var(--on-btn);box-shadow:none}
+.pick input:focus-visible+span{outline:2px solid var(--accent)}
+.agree{border-top:1px solid var(--line);padding-top:18px;margin-top:6px}
+.agree label{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:10px}
+.agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--btn);flex:none}
+.agree details{font-size:13.5px;color:var(--mute);margin:-2px 0 12px 30px}
+.agree summary{cursor:pointer;text-decoration:underline}
+.agree .er{display:none;font-size:13px;color:var(--point);font-weight:700;margin:0 0 10px 30px}
+.agree.bad .er{display:block}
+.f .btn{width:100%;margin-top:10px}
+.f .mock{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
+.done{display:none;background:var(--paper);color:var(--ink);border-radius:var(--r);padding:40px 38px;border:var(--bw) solid var(--ink)}
+.done h3{font-size:32px}
+.done dl{margin-top:20px;border-top:1px solid var(--line)}
+.done dl div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.done dt{color:var(--mute)}
+.done p{font-size:14.5px;color:var(--mute);margin-top:16px}
+.done button{margin-top:18px;font-weight:800;border-bottom:2px solid var(--accent)}
+
+/* 푸터 */
+footer{padding:56px 0 130px;font-size:14px;color:var(--mute)}
+footer .logo{height:52px;filter:var(--logo-filter);margin-bottom:18px}
+footer p{margin-top:6px;max-width:860px}
+footer .lg{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+
+/* 따라다니는 버튼 */
+.fab{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;gap:8px;opacity:0;pointer-events:none;transform:translateY(16px);transition:.3s}
+.fab.on{opacity:1;pointer-events:auto;transform:none}
+.fab a{height:56px;padding:0 24px;border-radius:99px;display:inline-flex;align-items:center;font-weight:800;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.fab .t{background:var(--paper);color:var(--ink)}
+.fab .a{background:var(--btn);color:var(--on-btn)}
+[data-theme="b"] .fab .a{background:var(--point);color:#fff}
+
+/* 검토 도구 */
+.tool{position:fixed;left:14px;bottom:14px;z-index:70;background:rgba(20,16,12,.92);color:#fff;border-radius:14px;padding:8px;display:flex;gap:6px;align-items:center;font:700 12px/1 "Pretendard Variable",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.tool a,.tool button{color:#fff;padding:9px 11px;border-radius:9px;font:inherit;white-space:nowrap}
+.tool a{background:rgba(255,255,255,.12)}
+.tool span{opacity:.6;padding:0 2px 0 6px}
+.tool button[aria-pressed="true"]{background:#fff;color:#14100c}
+
+@media (max-width:1080px){
+  .hd nav{display:none}
+  .hd .tel{margin-left:auto}
+  .hero h1{font-size:60px}
+  .glance .g,.sup .g,.day{grid-template-columns:1fr 1fr}
+  .cost .g,.pnl .g,.steps .g,.faq .g,.apply .g,.why .top{grid-template-columns:1fr;gap:28px}
+  .calc,.steps .l{position:static}
+  .own .g{grid-template-columns:1fr 1fr}
+  .fit .box{grid-template-columns:1fr;gap:24px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  section{padding:68px 0}
+  h2.disp{font-size:33px}
+  .lead{font-size:16.5px}
+  .hd .in{height:60px;gap:10px}
+  .hd .logo{height:30px}
+  .hd .brand span{font-size:11px;padding:4px 8px}
+  .hd .tel{display:none}
+  .hd .btn{height:38px;padding:0 14px;font-size:13.5px;margin-left:auto}
+  .hero{padding:28px 0 56px}
+  .hero .g{grid-template-columns:1fr;gap:28px}
+  .hero h1{font-size:42px}
+  .hero .lead{font-size:16.5px}
+  .hero .cta .btn{flex:1;height:54px;padding:0 12px;font-size:15.5px}
+  .hero .pic{aspect-ratio:4/3.6}
+  .hero .note{max-width:220px;font-size:13px;padding:12px 14px}
+  .glance .g{gap:10px}
+  .stat{padding:20px 18px}
+  .stat .n{font-size:32px}
+  .stat p{font-size:14px}
+  .day{gap:10px;margin-top:30px}
+  .day .t{padding:16px 16px 0}
+  .day .t h3{font-size:20px}
+  .day .t p{font-size:13.5px;min-height:60px}
+  .ops,.extra{grid-template-columns:1fr}
+  .op{grid-template-columns:110px 1fr}
+  .op .im{min-height:0}
+  .op .tx{padding:20px}
+  .op h3{font-size:21px}
+  .op p{font-size:14.5px}
+  .cost .g,.pnl .g{margin-top:28px}
+  .seg{display:flex;width:100%}.seg button{flex:1;padding:0}
+  .tbl,.calc{padding:22px 20px}
+  .row{grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0}
+  .row span{grid-column:1/-1;grid-row:2;font-size:13.5px}
+  .row .v{grid-column:2;grid-row:1;font-size:17px}
+  .row .bar{margin-top:4px}
+  .sum .n{font-size:34px}
+  .calc .tot .n{font-size:34px}
+  .pnl .box{padding:22px 20px}
+  .tabs{gap:6px;flex-wrap:nowrap;overflow-x:auto;margin:0 -4px;padding:0 4px 4px}.tabs button{flex:none;padding:10px 14px;font-size:14px;white-space:nowrap}
+  .sales .n{font-size:38px}
+  .stack{height:48px}.stack i{font-size:12px}
+  .prow{grid-template-columns:14px 1fr auto;font-size:15px}
+  .prow .p{grid-column:3;grid-row:2;font-size:13px;margin-top:-10px}
+  .sup .g{grid-template-columns:1fr;gap:10px;margin-top:30px}
+  .sup .c h3{font-size:25px}
+  .tl li{padding-left:62px}
+  .tl::before{left:19px}
+  .tl .no{width:40px;height:40px;font-size:15px}
+  .tl h3{font-size:21px;padding-top:4px}
+  .tl p{font-size:15px}
+  .fit .box{padding:28px 22px}
+  .fit h2{font-size:28px}
+  .fit ul{grid-template-columns:1fr}
+  .own .g{grid-template-columns:1fr;margin-top:28px}
+  .slot{min-height:0}
+  .faq summary{font-size:17px;padding:20px 2px}
+  .faq details p{padding:0 8px 22px 2px;font-size:15.5px}
+  .apply .tel2{font-size:38px;margin-top:20px}
+  form.f,.done{padding:24px 20px}
+  .f .two{grid-template-columns:1fr;gap:0}
+  .fab{left:0;right:0;bottom:0;gap:0;background:var(--paper);padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);opacity:1;pointer-events:auto;transform:none;gap:8px}
+  .fab a{flex:1;justify-content:center;height:50px;box-shadow:none;padding:0;font-size:15px}
+  .fab .t{box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .tool{left:8px;bottom:80px;padding:5px;gap:3px}
+  .tool span{display:none}
+  .tool a,.tool button{padding:8px 9px}
+  footer{padding-bottom:200px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap in">
+    <a class="brand" href="b.html" data-main title="브랜드 사이트로">
+      <img class="logo" src="img/real_logo_full.png" alt="콩나물국밥 전문점 콩심">
+      <span>창업 안내</span>
+    </a>
+    <nav aria-label="창업 안내 메뉴">
+      <a href="#why">하루 네 번</a>
+      <a href="#cost">창업비</a>
+      <a href="#pnl">매장 손익</a>
+      <a href="#support">본사가 하는 일</a>
+      <a href="#steps">절차</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <a class="tel" href="tel:1599-1376">1599-1376</a>
+    <a class="btn pri" href="#apply">상담 신청</a>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. 첫 화면 -->
+<section class="hero">
+  <div class="wrap g">
+    <div>
+      <div class="eye">콩심 가맹 안내</div>
+      <h1 class="disp">잘되는 매장 하나만<br>보여드리지 <u>않습니다</u></h1>
+      <p class="lead">창업비 항목, 매장 세 곳의 한 달 손익, 계약 조건을 상담 전에 볼 수 있게 펼쳐 두었습니다. 정보공개서는 상담을 신청할 때 함께 요청하시면 됩니다.</p>
+      <div class="cta">
+        <a class="btn pri" href="#apply">상담 신청</a>
+        <a class="btn sec" href="#cost">창업비 계산해 보기</a>
+      </div>
+      <p class="call">전화 상담 <b><a href="tel:1599-1376">1599-1376</a></b> ㈜맛있는 푸드 가맹 담당</p>
+    </div>
+    <div class="pic">
+      <img src="img/gen_pour_broth.jpg" alt="뚝배기에 육수를 붓는 주방">
+      <div class="note"><b>계약 전에 받는 서류</b>정보공개서와 가맹계약서는 계약 14일 전에 미리 받습니다.</div>
+      <span class="ai">시안용 AI 이미지</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 한눈에 -->
+<section class="glance" id="glance">
+  <div class="wrap g">
+    <div class="card stat rv">
+      <div class="n disp"><span data-count="2012" data-plain>2012</span><small>년</small></div>
+      <p>콩심 운영을 시작한 해</p>
+      <div class="tags"><i class="src">현 홈페이지</i></div>
+    </div>
+    <div class="card stat rv">
+      <div class="n disp"><span data-count="73">73</span><small>곳</small></div>
+      <p>전국 가맹점<span class="s">2025년 말 기준</span></p>
+      <div class="tags"><i class="src">정보공개서</i><i class="chk">현재 수 확인</i></div>
+    </div>
+    <div class="card stat rv">
+      <div class="n disp"><span data-count="6920">6,920</span><small>만 원</small></div>
+      <p>20평 창업비<span class="s">부가세, 임대료, 별도 공사 제외</span></p>
+      <div class="tags"><i class="src">현 홈페이지 창업비용 표</i></div>
+    </div>
+    <div class="card stat rv">
+      <div class="n disp"><span data-count="3">3</span><small>년</small></div>
+      <p>최초 계약 기간<span class="s">이후 1년씩 연장, 재계약 추가 비용 없음</span></p>
+      <div class="tags"><i class="src">가맹 FAQ</i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 하루 네 번 -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="eye">메뉴</div>
+        <h2 class="disp">콩나물국밥은<br>하루에 네 번 팔립니다</h2>
+      </div>
+      <p class="lead rv">아침 해장, 점심 식사, 저녁 반주, 심야 해장. 손님이 드는 시간이 넓어서 본사는 24시간 운영을 권합니다. 영업시간은 매장 여건과 상권을 보고 본사와 협의해 정합니다.<i class="src">가맹 FAQ</i></p>
+    </div>
+    <div class="day">
+      <div class="card t rv"><span>아침</span><h3 class="disp">속 푸는 첫 끼</h3><p>콩나물국밥</p><img src="img/menu_m2_01.jpg" alt="콩나물국밥"></div>
+      <div class="card t rv"><span>점심</span><h3 class="disp">빨리 먹는 한 그릇</h3><p>김치콩나물국밥</p><img src="img/menu_m2_02.jpg" alt="김치콩나물국밥"></div>
+      <div class="card t rv"><span>저녁</span><h3 class="disp">여럿이 한 상</h3><p>통돼지 양푼 김치전골</p><img src="img/menu_m3_21.jpg" alt="통돼지 양푼 김치전골"></div>
+      <div class="card t rv"><span>심야</span><h3 class="disp">해장 한 그릇</h3><p>황태 콩나물국밥</p><img src="img/menu_m2_05.jpg" alt="황태 콩나물국밥"></div>
+    </div>
+    <div class="ops">
+      <div class="card op rv">
+        <div class="im"><img src="img/gen_broth_pot.jpg" alt="육수 솥"><span class="ai">시안용 AI 이미지</span></div>
+        <div class="tx"><h3 class="disp">주문 받고 5분</h3><p>손질을 마친 재료가 본사에서 옵니다. 조리 순서가 짧아 주문 후 5분 안에 냅니다.<i class="src">현 홈페이지</i><i class="chk">최신 여부</i></p></div>
+      </div>
+      <div class="card op rv">
+        <div class="im"><img src="img/gen_sprouts.jpg" alt="콩나물"><span class="ai">시안용 AI 이미지</span></div>
+        <div class="tx"><h3 class="disp">발주는 온라인으로</h3><p>서울·경기는 다음 날, 그 밖의 지역은 주 3회 배송합니다. 재고를 쌓아 둘 자리가 줄어 주방을 작게 잡습니다.<i class="src">가맹 FAQ</i></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 창업비 -->
+<section class="cost" id="cost">
+  <div class="wrap">
+    <div class="eye">창업비</div>
+    <h2 class="disp">창업비, 항목별로 봅니다</h2>
+    <p class="lead">매장 크기를 고르면 본사 표의 금액이 바뀝니다. 오른쪽에 임대 보증금과 별도 공사비를 넣으면 준비할 돈이 대략 나옵니다.</p>
+    <div class="g">
+      <div class="card tbl rv">
+        <div class="hd2">
+          <div class="seg" role="group" aria-label="매장 크기">
+            <button type="button" data-size="20" aria-pressed="true">20평</button>
+            <button type="button" data-size="30" aria-pressed="false">30평</button>
+            <button type="button" data-size="40" aria-pressed="false">40평</button>
+          </div>
+          <small>단위 만 원 · 부가세 별도<i class="src">현 홈페이지 창업비용 표</i></small>
+        </div>
+        <div id="rows"></div>
+        <div class="sum"><b>표 합계</b><span class="n disp" id="sum">6,920만 원</span></div>
+      </div>
+      <aside class="card calc rv" aria-label="준비 자금 어림 계산">
+        <h3 class="disp">내가 준비할 돈</h3>
+        <div class="ln"><span>본사 표 합계</span><b id="c-base">6,920만 원</b></div>
+        <div class="ln"><label class="tg"><input type="checkbox" id="c-vat"> 부가세 포함</label><b id="c-vatv">0</b></div>
+        <div class="ln"><label for="c-dep">임대 보증금</label><span class="inp"><input id="c-dep" type="text" inputmode="numeric" placeholder="0" aria-describedby="c-u"> 만 원</span></div>
+        <div class="ln"><label for="c-key">권리금</label><span class="inp"><input id="c-key" type="text" inputmode="numeric" placeholder="0"> 만 원</span></div>
+        <div class="ln"><label for="c-ext">별도 공사·집기</label><span class="inp"><input id="c-ext" type="text" inputmode="numeric" placeholder="0"> 만 원</span></div>
+        <div class="tot"><span>어림 합계</span><b class="n disp" id="c-total">6,920만 원</b></div>
+        <p class="fine" id="c-u">부가세는 보증금 300만 원을 뺀 금액의 10%로 어림했습니다. 정확한 금액은 실측 뒤 견적서에 나옵니다.</p>
+        <a class="btn pri" href="#apply" id="c-go">이 조건으로 상담 신청</a>
+      </aside>
+    </div>
+    <div class="extra">
+      <div class="card rv">
+        <h4>표에 없는 돈</h4>
+        <div class="chips"><i>철거</i><i>냉난방</i><i>전기 증설</i><i>가스 공사</i><i>TV</i><i>화장실</i><i>테라스</i><i>추가 덕트</i><i>추가 사인</i><i>어닝</i></div>
+        <p style="margin-top:12px">매장 상태에 따라 달라져 현장 실측 뒤에 견적이 나옵니다. 점포 임대 보증금, 권리금, 월세도 별도입니다.<i class="src">현 홈페이지</i></p>
+      </div>
+      <div class="card rv">
+        <h4>같이 확인할 조건</h4>
+        <ul>
+          <li>인테리어를 점주가 직접 시공하면 감리비 300만 원을 냅니다.<i class="src">현 홈페이지</i></li>
+          <li>로열티는 홈페이지에 '한시적 면제'로 적혀 있습니다. 금액과 면제 기간은 상담 때 물어보세요.<i class="chk">금액·기간</i></li>
+          <li>가맹비 면제, 무이자 할부 같은 행사는 시기마다 달라 이 표에 넣지 않았습니다.<i class="chk">현재 행사</i></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 매장 손익 -->
+<section class="pnl deep" id="pnl">
+  <div class="wrap">
+    <div class="eye">매장 손익</div>
+    <h2 class="disp">매출이 어디로 나가는지<br>세 매장을 그대로 봅니다</h2>
+    <p class="lead">본사 홈페이지에 실린 세 매장의 한 달 손익표를 옮겼습니다. 본사가 고른 매장의 한 달치입니다. 가맹점 평균도, 내 매장의 예상 수익도 아닙니다.<i class="src">현 홈페이지 수익성 분석</i><i class="chk">기준 연·월</i></p>
+    <div class="g">
+      <div class="box rv">
+        <div class="tabs" role="tablist" aria-label="매장 선택" id="tabs"></div>
+        <div class="sales"><span>한 달 매출</span><b class="n disp" id="p-sales"></b><span id="p-when"></span></div>
+        <div class="stack" id="stack" role="img" aria-label="매출 대비 지출 구성"><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="prows"></div>
+      </div>
+      <div class="side">
+        <div class="box avg rv">
+          <h3 class="disp">평균도 같이 보세요</h3>
+          <b class="n disp">연 4억 8,425만 원</b>
+          <p>2025년 가맹점 평균 매출입니다. 한 달로 나누면 약 4,035만 원입니다. 손익표의 세 매장은 모두 이보다 매출이 높습니다. 매출이고 이익이 아닙니다.<i class="src">정보공개서</i></p>
+        </div>
+        <div class="box rv">
+          <h3 class="disp">읽을 때 주의할 점</h3>
+          <ul>
+            <li><b>세금 제외</b> 금액입니다. 점주 본인 인건비, 대출 이자, 시설 감가상각이 들어 있는지는 표에 없습니다.<i class="chk">포함 범위</i></li>
+            <li>재료비 비율, 인건비, 임차료는 상권과 영업시간에 따라 달라집니다.</li>
+            <li>내 점포의 예상 매출과 수익은 <b>산출 근거와 함께 서면으로</b> 받으세요. 가맹사업법 제9조가 정한 방식입니다.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 본사가 하는 일 -->
+<section class="sup" id="support">
+  <div class="wrap">
+    <div class="eye">본사가 하는 일</div>
+    <h2 class="disp">점포 찾기부터 오픈 뒤까지</h2>
+    <div class="g">
+      <div class="card c rv"><span class="no">01</span><h3 class="disp">점포</h3><p>후보지는 예비 점주가 고르고 본사가 승인합니다. 희망 지역과 예산에 맞춰 상권을 분석하고 임대차 계약 때 확인할 사항을 같이 봅니다.</p><div class="tags"><i class="src">가맹 FAQ</i></div></div>
+      <div class="card c rv"><span class="no">02</span><h3 class="disp">교육</h3><p>직영점에서 이론과 조리를 배운 뒤 현장 실습을 합니다. 점주는 최소 14일, 직원은 최소 7일입니다.</p><div class="tags"><i class="src">창업비용 표</i><i class="src">가맹 FAQ</i></div></div>
+      <div class="card c rv"><span class="no">03</span><h3 class="disp">오픈</h3><p>오픈 전에 담당 슈퍼바이저가 매장에 들어가 상품 검수와 오픈 행사를 돕습니다.</p><div class="tags"><i class="src">가맹 FAQ</i></div></div>
+      <div class="card c rv"><span class="no">04</span><h3 class="disp">운영</h3><p>매장마다 담당 슈퍼바이저가 있습니다. 신메뉴 개발과 마케팅은 본사가 정기적으로 준비합니다.</p><div class="tags"><i class="src">가맹 FAQ</i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. 절차 -->
+<section class="steps" id="steps" style="padding-top:0">
+  <div class="wrap g">
+    <div class="l">
+      <div class="eye">절차</div>
+      <h2 class="disp">상담부터<br>오픈까지</h2>
+      <p class="lead">공사는 착공일부터 약 4주 걸립니다. 그 앞에 서류를 읽는 14일이 있습니다.<i class="src">가맹 FAQ</i></p>
+      <div class="card docs">
+        <h4>미리 챙길 서류</h4>
+        <ul>
+          <li>임대차 계약서</li>
+          <li>위생교육 수료증, 보건증</li>
+          <li>영업신고증, 사업자등록증</li>
+        </ul>
+        <p style="font-size:13px;color:var(--mute);margin-top:10px">일반음식점을 열 때 공통으로 필요한 서류입니다. 본사 요청 서류는 상담 때 안내합니다.<i class="chk">본사 목록</i></p>
+      </div>
+    </div>
+    <ol class="tl">
+      <li class="rv"><span class="no">1</span><h3 class="disp">상담</h3><p>본사 소개, 시식, 직영점과 가맹점 안내. 정보공개서와 가까운 가맹점 10곳의 연락처를 이 단계에서 받습니다.<i class="src">현 홈페이지</i><i class="src">가맹사업법 제7조</i></p></li>
+      <li class="rv wait"><span class="no">2</span><div class="in"><h3 class="disp">읽어 보는 14일</h3><p>정보공개서를 받은 날부터 14일이 지나기 전에는 계약하지 않고 가맹금도 받지 않습니다. 변호사나 가맹거래사의 자문을 받으면 7일입니다.<i class="src">가맹사업법 제7조 3항</i></p></div></li>
+      <li class="rv"><span class="no">3</span><h3 class="disp">상권 분석과 점포 확정</h3><p>경쟁 업체와 주변 상권을 본 뒤 입점할 곳을 정하고 임대차 계약을 합니다.<i class="src">현 홈페이지</i></p></li>
+      <li class="rv"><span class="no">4</span><h3 class="disp">가맹 계약</h3><p>가맹계약서도 계약 14일 전에 미리 받습니다. 가맹금을 어디에 어떻게 내는지는 이때 안내합니다.<i class="src">가맹사업법 제11조</i><i class="chk">예치 방식</i></p></li>
+      <li class="rv"><span class="no">5</span><h3 class="disp">설계와 공사<span class="when">약 4주</span></h3><p>동선에 맞춘 도면을 받고 공사를 시작합니다.<i class="src">가맹 FAQ</i></p></li>
+      <li class="rv"><span class="no">6</span><h3 class="disp">교육<span class="when">공사와 같은 기간</span></h3><p>직영점에서 이론, 조리, 현장 실습을 합니다.<i class="src">가맹 FAQ</i></p></li>
+      <li class="rv"><span class="no">7</span><h3 class="disp">오픈</h3><p>슈퍼바이저가 매장에 들어가 검수와 오픈 행사를 함께 합니다.<i class="src">가맹 FAQ</i></p></li>
+      <li class="rv"><span class="no">8</span><h3 class="disp">운영</h3><p>담당 슈퍼바이저가 매출과 매장 상태를 계속 봅니다.<i class="src">현 홈페이지</i></p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 8. 맞는지 확인 -->
+<section class="fit">
+  <div class="wrap">
+    <div class="card box rv">
+      <h2 class="disp">상담 전에<br>따져 볼 조건</h2>
+      <ul>
+        <li>매장은 25평 이상<small>82.5㎡ 이상이 적정 규모입니다.<i class="src">가맹 FAQ</i><i class="chk">20평 표와 차이</i></small></li>
+        <li>24시간 운영 권장<small>의무는 아니지만 야간 인력 계획이 필요합니다.<i class="src">가맹 FAQ</i></small></li>
+        <li>점주가 직접 받는 2주 교육<small>최소 14일 동안 매장을 비울 수 있어야 합니다.<i class="src">창업비용 표</i></small></li>
+        <li>표 밖의 자금<small>임대 보증금, 권리금, 별도 공사비를 따로 잡으세요.</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 9. 점주 이야기 -->
+<section class="own" id="owners" style="padding-top:0">
+  <div class="wrap">
+    <div class="eye">점주 이야기</div>
+    <h2 class="disp">먼저 해 본 사장님께 물어보세요</h2>
+    <div class="g">
+      <div class="slot rv"><div class="ph">점주 사진 자리</div><p><b>인터뷰 1</b>매장명, 운영 기간, 창업 전 직업. 본인 동의를 받은 내용만 싣습니다.</p></div>
+      <div class="slot rv"><div class="ph">매장 사진 자리</div><p><b>인터뷰 2</b>두 번째 매장을 낸 점주. 왜 하나 더 열었는지.</p></div>
+      <div class="slot rv"><div class="ph">매장 사진 자리</div><p><b>인터뷰 3</b>업종을 바꿔 들어온 점주. 바꾸기 전과 달라진 점.</p></div>
+      <div class="card near rv">
+        <h3 class="disp">가까운 매장에 직접</h3>
+        <p>상담 때 드리는 가맹점 10곳 목록은 직접 전화해 보시라는 뜻입니다. 매장에 가서 드셔 보고 사장님께 물어보세요.</p>
+        <a class="lk" href="b.html#store" data-main data-hash="#store">매장 찾기</a>
+        <div class="ph2"><img src="img/real_fr_store.png" alt="콩심 매장 외관"><span>현 홈페이지 사진</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. 자주 묻는 질문 -->
+<section class="faq" id="faq" style="padding-top:0">
+  <div class="wrap g">
+    <div>
+      <div class="eye">자주 묻는 질문</div>
+      <h2 class="disp">상담 전에<br>많이 묻는 것</h2>
+      <p class="lead">현재 가맹 FAQ에 실린 답을 옮겼습니다.<i class="src">가맹 FAQ</i></p>
+    </div>
+    <div>
+      <details open><summary>외식업이 처음인데 할 수 있나요?</summary><p>네. 오픈 전에 본사 교육을 받습니다. 오픈 뒤에는 담당 슈퍼바이저가 매장에 나와 운영을 함께 봅니다.</p></details>
+      <details><summary>점포는 본사가 구해 주나요?</summary><p>후보지는 직접 고르셔야 하고 본사 승인을 받아야 합니다. 희망 지역과 투자 금액에 맞춰 상권을 분석해 드립니다. 임대차 계약 때 확인할 사항도 점검합니다.</p></details>
+      <details><summary>매장은 얼마나 커야 하나요?</summary><p>상권에 따라 다르지만 82.5㎡(25평) 이상이 적정합니다.</p></details>
+      <details><summary>24시간 영업을 꼭 해야 하나요?</summary><p>의무는 아닙니다. 매장 여건과 상권을 보고 본사와 협의해 정합니다. 다만 메뉴 특성상 24시간을 권합니다.</p></details>
+      <details><summary>재료는 어떻게 받나요?</summary><p>온라인으로 발주합니다. 서울·경기는 다음 날, 그 밖의 지역은 주 3회 배송합니다.</p></details>
+      <details><summary>교육은 얼마나 받나요?</summary><p>약 2주입니다. 직영점에서 이론과 조리 교육을 받은 뒤 현장 실습을 합니다.</p></details>
+      <details><summary>계약하고 오픈까지 얼마나 걸리나요?</summary><p>공사 착공일부터 약 4주입니다. 공사와 교육이 같은 기간에 진행됩니다.</p></details>
+      <details><summary>계약 기간은 어떻게 되나요?</summary><p>최초 3년입니다. 양쪽에 다른 의사가 없으면 1년씩 연장됩니다. 재계약 때 추가 비용은 없습니다.</p></details>
+      <details><summary>정보공개서는 어디서 보나요?</summary><p>상담을 신청할 때 요청하시면 됩니다. 공정거래위원회 가맹사업거래 사이트(franchise.ftc.go.kr)에서 '콩심'을 검색해도 열람할 수 있습니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 11. 상담 신청 -->
+<section class="apply deep" id="apply">
+  <div class="wrap g">
+    <div>
+      <div class="eye">상담 신청</div>
+      <h2 class="disp">궁금한 것부터<br>물어보세요</h2>
+      <a class="tel2 disp" href="tel:1599-1376">1599-1376</a>
+      <ol>
+        <li><b>담당자가 전화드립니다</b>희망 지역과 예산을 다시 여쭙니다.</li>
+        <li><b>정보공개서를 보내드립니다</b>가까운 가맹점 10곳 목록과 함께.</li>
+        <li><b>본사에서 만나 시식합니다</b>이후 14일 동안 서류를 읽고 결정하시면 됩니다.</li>
+      </ol>
+    </div>
+    <div>
+      <form class="f" id="form" novalidate>
+        <div class="two">
+          <div class="fd" data-f="name"><label for="f-name">이름<em>*</em></label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="홍길동"><p class="er">이름을 적어 주세요.</p></div>
+          <div class="fd" data-f="tel"><label for="f-tel">연락처<em>*</em></label><input id="f-tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"><p class="er">연락받을 번호를 확인해 주세요.</p></div>
+        </div>
+        <div class="two">
+          <div class="fd" data-f="region"><label for="f-region">희망 지역<em>*</em></label>
+            <select id="f-region" name="region"><option value="">시·도 선택</option><option>서울</option><option>경기</option><option>인천</option><option>강원</option><option>충북</option><option>충남</option><option>대전</option><option>세종</option><option>전북</option><option>전남</option><option>광주</option><option>경북</option><option>경남</option><option>대구</option><option>울산</option><option>부산</option><option>제주</option><option>아직 못 정함</option></select><p class="er">지역을 골라 주세요.</p></div>
+          <div class="fd"><label for="f-area">동네·상권</label><input id="f-area" name="area" type="text" placeholder="예: 부평역 근처"></div>
+        </div>
+        <div class="fd"><span class="lb">점포</span><div class="pick"><label><input type="radio" name="store" value="있음"><span>있음</span></label><label><input type="radio" name="store" value="찾는 중" checked><span>찾는 중</span></label></div></div>
+        <div class="fd"><span class="lb">창업 형태</span><div class="pick"><label><input type="radio" name="type" value="신규 창업" checked><span>신규 창업</span></label><label><input type="radio" name="type" value="업종 변경"><span>업종 변경</span></label></div></div>
+        <div class="two">
+          <div class="fd"><label for="f-size">매장 크기</label><select id="f-size" name="size"><option value="">미정</option><option value="20">20평</option><option value="30">30평</option><option value="40">40평</option></select></div>
+          <div class="fd"><label for="f-when">오픈 희망 시기</label><select id="f-when" name="when"><option value="">미정</option><option>3개월 안</option><option>6개월 안</option><option>1년 안</option></select></div>
+        </div>
+        <div class="fd"><label for="f-mail">정보공개서 받을 이메일</label><input id="f-mail" name="mail" type="email" autocomplete="email" placeholder="적어 두시면 메일로 보내드립니다"></div>
+        <div class="fd"><label for="f-msg">문의 내용</label><textarea id="f-msg" name="msg" placeholder="궁금한 점을 적어 주세요."></textarea></div>
+        <div class="agree" data-f="agree">
+          <label><input type="checkbox" name="agree" id="f-agree"> 개인정보 수집·이용에 동의합니다 (필수)</label>
+          <details><summary>내용 보기</summary>수집 항목: 이름, 연락처, 이메일, 희망 지역, 문의 내용 · 목적: 가맹 상담과 정보공개서 발송 · 보유 기간: 상담 종료 후 1년. 동의하지 않으면 상담 신청을 접수할 수 없습니다. (보유 기간은 본사 개인정보처리방침에 맞춰 확정)</details>
+          <p class="er">동의가 있어야 접수됩니다.</p>
+          <label><input type="checkbox" name="news"> 창업 설명회와 신규 매장 소식을 문자로 받겠습니다 (선택)</label>
+        </div>
+        <button class="btn pri" type="submit">상담 신청하기</button>
+        <p class="mock">시안입니다. 눌러도 본사로 전송되지 않습니다.</p>
+      </form>
+      <div class="done" id="done" role="status" aria-live="polite">
+        <h3 class="disp">접수 화면 예시</h3>
+        <dl id="done-list"></dl>
+        <p>시안이라 실제로 전송되지 않았습니다. 구현할 때는 이 내용이 본사 상담 게시판과 담당자 메일로 들어갑니다.</p>
+        <button type="button" id="again">다시 작성</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="logo" src="img/real_logo_full.png" alt="콩나물국밥 전문점 콩심">
+    <p>㈜맛있는 푸드 · 대표전화 1599-1376 · 인천광역시 남동구 논고개로 85, 9층 902호 (논현동, 골든프라자2)</p>
+    <p class="lg">이 페이지의 창업비와 매장 손익은 2026년 12월 본사 홈페이지에 실린 값입니다. 가맹점 수와 평균 매출은 2025년 말 기준 정보공개서 값입니다. 계약 전에 정보공개서와 가맹계약서로 다시 확인하세요. 매장 매출과 이익은 상권, 입지, 운영 방식에 따라 달라집니다.</p>
+    <p>가맹 사이트 시안 · 내부 검토용. "시안용 AI 이미지" 표시가 있는 사진은 분위기 확인용이며 실제 촬영 컷으로 바꿉니다.</p>
+  </div>
+</footer>
+
+<div class="fab" id="fab">
+  <a class="t" href="tel:1599-1376">1599-1376</a>
+  <a class="a" href="#apply">상담 신청</a>
+</div>
+
+<div class="tool" aria-label="시안 검토 도구">
+  <a href="index.html">← 비교</a>
+  <span>톤</span>
+  <button type="button" data-t="a" aria-pressed="false">A</button>
+  <button type="button" data-t="b" aria-pressed="true">B</button>
+  <button type="button" data-t="c" aria-pressed="false">C</button>
+  <button type="button" id="srcbtn" aria-pressed="true">출처</button>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+
+/* ===== 숫자는 여기 한 곳 ===== */
+const DATA = {
+  // 현 홈페이지 창업비용 표 (VAT 별도, 만 원)
+  cost: {
+    rows: [
+      ['fee',  '가맹비',          '상표 사용권, 지역 영업권'],
+      ['edu',  '교육비',          '본사 이론·실무 교육. 점주 최소 14일, 직원 최소 7일'],
+      ['dep',  '계약·물류 이행 보증금', '가맹계약 이행 관련. 해지 때 환급'],
+      ['int',  '인테리어(기본 공사)',   '주방과 홀 전체 기본 공사'],
+      ['sign', '간판·기본 사인',   '전면 간판 1면과 내부 사인. 추가 사인과 어닝은 별도'],
+      ['kit',  '주방 기물·집기',   '냉장·냉동고, 뚝배기, 접시 등'],
+      ['seat', '의자·탁자',       '2인, 4인. 매장에 맞춰 제작 가능']
+    ],
+    size: {
+      20: {fee:500, edu:500, dep:300, int:2550, sign:620, kit:2100, seat:350},
+      30: {fee:500, edu:500, dep:300, int:3400, sign:670, kit:2400, seat:400},
+      40: {fee:500, edu:500, dep:300, int:4250, sign:730, kit:2800, seat:430}
+    }
+  },
+  // 현 홈페이지 수익성 분석의 매장 손익표 (원). 기준 월 표기는 홈페이지 그대로
+  pnl: [
+    {name:'인천 계양점', size:'25평', when:'2025년 10월', sales:57820400,
+      cogs:20274960, cogsHq:15103480, cogsEtc:5171480, labor:12087260, ops:3087973, rent:4180000, profit:18190207},
+    {name:'서울 목동점', size:'30평', when:'10월', sales:75665500,
+      cogs:26753179, cogsHq:16083785, cogsEtc:10669394, labor:20087720, ops:4127685, rent:5280000, profit:19416916},
+    {name:'서울 수유점', size:'26평', when:'1월', sales:66279500,
+      cogs:22357805, cogsHq:11500000, cogsEtc:10857805, labor:17144320, ops:3747465, rent:4450000, profit:18579910}
+  ],
+  main: {a:'a.html', b:'b.html', c:'c.html'}
+};
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const man = n => {            // 만 원 단위 숫자를 읽기 좋게
+  n = Math.round(n);
+  if (n >= 10000) { const e = Math.floor(n/10000), r = n % 10000; return e + '억' + (r ? ' ' + r.toLocaleString('ko-KR') + '만' : '') + ' 원'; }
+  return n.toLocaleString('ko-KR') + '만 원';
+};
+const num = v => parseInt(String(v).replace(/[^\d]/g, ''), 10) || 0;
+
+/* ----- 톤 바꾸기, 출처 표시 ----- */
+const root = document.documentElement;
+function setTheme(t) {
+  if (!DATA.main[t]) t = 'b';
+  root.dataset.theme = t;
+  $$('.tool [data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+  $$('[data-main]').forEach(a => a.setAttribute('href', DATA.main[t] + (a.dataset.hash || '')));
+  try { history.replaceState(null, '', location.pathname + '?t=' + t + location.hash); } catch (e) {}
+}
+$$('.tool [data-t]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.t)));
+setTheme(new URLSearchParams(location.search).get('t') || 'b');
+$('#srcbtn').addEventListener('click', e => {
+  const on = root.dataset.src !== 'on';
+  root.dataset.src = on ? 'on' : 'off';
+  e.currentTarget.setAttribute('aria-pressed', on);
+});
+
+/* ----- 창업비 계산 ----- */
+let size = 20;
+function renderCost() {
+  const c = DATA.cost.size[size];
+  const total = Object.values(c).reduce((a, b) => a + b, 0);
+  const max = Math.max(...Object.values(c));
+  $('#rows').innerHTML = DATA.cost.rows.map(([k, label, desc]) =>
+    `<div class="row"><b>${label}</b><span>${desc}</span><div class="v">${c[k].toLocaleString('ko-KR')}</div><div class="bar"><i style="width:${(c[k] / max * 100).toFixed(1)}%"></i></div></div>`).join('');
+  $('#sum').textContent = man(total);
+  $('#c-base').textContent = man(total);
+  const vat = $('#c-vat').checked ? Math.round((total - c.dep) * 0.1) : 0;
+  $('#c-vatv').textContent = vat ? '+ ' + man(vat) : '0';
+  const extra = num($('#c-dep').value) + num($('#c-key').value) + num($('#c-ext').value);
+  $('#c-total').textContent = man(total + vat + extra);
+  return {total, vat, extra, all: total + vat + extra};
+}
+$$('.seg [data-size]').forEach(b => b.addEventListener('click', () => {
+  size = +b.dataset.size;
+  $$('.seg [data-size]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  renderCost();
+}));
+['c-vat', 'c-dep', 'c-key', 'c-ext'].forEach(id => $('#' + id).addEventListener('input', e => {
+  if (e.target.type === 'text') { const v = num(e.target.value); e.target.value = v ? v.toLocaleString('ko-KR') : ''; }
+  renderCost();
+}));
+$('#c-go').addEventListener('click', () => {
+  const r = renderCost();
+  $('#f-size').value = String(size);
+  const line = `[계산] ${size}평 · 표 합계 ${man(r.total)}(부가세 별도) · 어림 합계 ${man(r.all)}`;
+  const msg = $('#f-msg');
+  msg.value = line + '\n' + msg.value.replace(/^\[계산\].*\n?/, '');
+});
+renderCost();
+
+/* ----- 매장 손익 ----- */
+const SEG = [
+  ['cogs',  '재료비',       p => `본사 물류 ${pct(p.cogsHq, p)} · 기타 식자재와 주류 ${pct(p.cogsEtc, p)}`],
+  ['labor', '인건비',       () => '직원 급여, 파출·아르바이트, 4대 보험'],
+  ['ops',   '운영비',       () => '공과금, 카드 수수료, 렌털 등'],
+  ['rent',  '임차료·관리비', () => ''],
+  ['profit','남은 금액',     () => '세금 제외']
+];
+const pct = (v, p) => (v / p.sales * 100).toFixed(1) + '%';
+const segColor = i => `var(--seg${i + 1})`;
+$('#tabs').innerHTML = DATA.pnl.map((p, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-i="${i}">${p.name}<small>${p.size} · ${p.when}</small></button>`).join('');
+function renderPnl(i) {
+  const p = DATA.pnl[i];
+  $$('#tabs button').forEach((b, j) => b.setAttribute('aria-selected', j === i));
+  $('#p-sales').textContent = man(p.sales / 10000);
+  $('#p-when').textContent = `${p.name} · ${p.size} · ${p.when} 기준`;
+  const bars = $$('#stack i');
+  SEG.forEach(([k], j) => { const w = p[k] / p.sales * 100; bars[j].style.width = w + '%'; bars[j].textContent = w / 100 * $('#stack').clientWidth >= 50 ? w.toFixed(1) + '%' : ''; });
+  $('#prows').innerHTML = SEG.map(([k, label, sub], j) =>
+    `<div class="prow${k === 'profit' ? ' last' : ''}"><span class="dot" style="background:${segColor(j)}"></span><div><b>${label}</b>${sub(p) ? `<small>${sub(p)}</small>` : ''}</div><span class="a">${man(p[k] / 10000)}</span><span class="p">${pct(p[k], p)}</span></div>`).join('');
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) renderPnl(+b.dataset.i); });
+renderPnl(0);
+
+/* ----- 나타나기, 숫자 올라가기 ----- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  $$('[data-count]', e.target).forEach(el => {
+    if (el.dataset.done) return; el.dataset.done = 1;
+    const to = +el.dataset.count, plain = 'plain' in el.dataset, t0 = performance.now(), from = plain ? to - 12 : 0;
+    const tick = t => { const k = Math.min(1, (t - t0) / 900), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+      el.textContent = plain ? v : v.toLocaleString('ko-KR'); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+  io.unobserve(e.target);
+}), {threshold: .15});
+$$('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+
+/* ----- 메뉴 현재 위치, 따라다니는 버튼 ----- */
+const links = $$('.hd nav a');
+const secs = links.map(a => $(a.getAttribute('href')));
+const fab = $('#fab'), hero = $('.hero'), apply = $('#apply');
+function onScroll() {
+  const y = scrollY + 140;
+  let cur = -1; secs.forEach((s, i) => { if (s && s.offsetTop <= y) cur = i; });
+  links.forEach((a, i) => a.classList.toggle('on', i === cur));
+  const past = scrollY > hero.offsetHeight * .7;
+  const atForm = scrollY + innerHeight > apply.offsetTop + 200;
+  fab.classList.toggle('on', past && !atForm);
+}
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+/* ----- 상담 신청 (시안: 전송하지 않음) ----- */
+const form = $('#form'), done = $('#done');
+$('#f-tel').addEventListener('input', e => {
+  const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+  e.target.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
+});
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const v = Object.fromEntries(new FormData(form));
+  const bad = {
+    name: !(v.name || '').trim() || v.name.trim().length < 2,
+    tel: (v.tel || '').replace(/\D/g, '').length < 9,
+    region: !v.region,
+    agree: !$('#f-agree').checked
+  };
+  let first = null;
+  Object.entries(bad).forEach(([k, b]) => { const el = $(`[data-f="${k}"]`); el.classList.toggle('bad', b); if (b && !first) first = el; });
+  if (first) { (first.querySelector('input,select') || first).focus(); first.scrollIntoView({block: 'center', behavior: 'smooth'}); return; }
+  const list = [['이름', v.name], ['연락처', v.tel], ['희망 지역', [v.region, v.area].filter(Boolean).join(' · ')], ['점포', v.store], ['창업 형태', v.type],
+    ['매장 크기', v.size ? v.size + '평' : '미정'], ['오픈 시기', v.when || '미정'], ['정보공개서', v.mail ? v.mail + ' 로 발송' : '상담 때 전달'], ['문의', (v.msg || '').trim() || '없음']];
+  $('#done-list').innerHTML = list.map(([k, val]) => `<div><dt>${k}</dt><dd></dd></div>`).join('');
+  $$('#done-list dd').forEach((dd, i) => dd.textContent = list[i][1]);
+  form.style.display = 'none'; done.style.display = 'block';
+  done.scrollIntoView({block: 'center', behavior: 'smooth'});
+});
+$$('.fd input,.fd select,#f-agree').forEach(el => el.addEventListener('input', () => (el.closest('[data-f]') || el).classList.remove('bad')));
+$('#again').addEventListener('click', () => { done.style.display = 'none'; form.style.display = ''; });
+</script>
+</body>
+</html>
